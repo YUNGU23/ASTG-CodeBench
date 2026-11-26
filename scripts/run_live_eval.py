@@ -77,28 +77,42 @@ def _call_chat_completion(
     model: str,
     user_content: object,
     timeout_sec: int = 90,
+    use_json_mode: bool = True,
 ) -> tuple[dict, float]:
-    payload = {
+    payload: dict = {
         "model": model,
         "temperature": 0.0,
-        "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_content},
         ],
     }
+    if use_json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+    }
+    if "openrouter.ai" in base_url:
+        headers["HTTP-Referer"] = "https://github.com/YUNGU23/ASTG-CodeBench"
+        headers["X-Title"] = "ASTG-CodeBench"
     req = request.Request(
         f"{base_url.rstrip('/')}/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
+        headers=headers,
     )
     t0 = time.perf_counter()
-    with request.urlopen(req, timeout=timeout_sec) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data, (time.perf_counter() - t0) * 1000.0
+    try:
+        with request.urlopen(req, timeout=timeout_sec) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data, (time.perf_counter() - t0) * 1000.0
+    except error.HTTPError as e:
+        if e.code == 400 and use_json_mode:
+            body = e.read().decode("utf-8", errors="ignore")
+            if "response_format" in body.lower() or "json" in body.lower():
+                return _call_chat_completion(base_url, api_key, model, user_content, timeout_sec, use_json_mode=False)
+            raise error.HTTPError(e.url, e.code, body, e.headers, None) from None
+        raise
 
 
 def run_provider_modality(
