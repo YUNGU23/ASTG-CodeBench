@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Test & Benchmark (Python ${{ matrix.python-version }})
+    name: Test & Offline Benchmark (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -28,14 +28,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      - name: Run unit tests
+      - name: Run unit & cross-audit tests
         run: |
           pytest -v
 
-      - name: Run benchmark oracle evaluation
+      - name: Run deterministic benchmark evaluation
         run: |
-          astg-bench evaluate
-
-      - name: Run comparative baseline evaluation
-        run: |
-          astg-bench compare
+          astg-bench evaluate --data-root data/v1.0

@@ -1,0 +1,80 @@
+{
+  "case_id": "case_d58bfb57c5405493816f878327009ef3",
+  "version": "1.0.0-rc1",
+  "seed": 1020,
+  "unit_type": "1BR",
+  "target_family": "IBC_1020.3",
+  "scope": {
+    "occupancy": "R-2",
+    "sprinklered": true,
+    "sprinkler_evacs": true,
+    "zone_scope": null,
+    "is_in_unit": false,
+    "measurement_eps_in": 0.0,
+    "measurement_eps_ft": 0.0
+  },
+  "spaces": [
+    {
+      "id": "C1",
+      "type": "corridor",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 216.0,
+          "y": 0.0
+        },
+        {
+          "x": 216.0,
+          "y": 58.0
+        },
+        {
+          "x": 0.0,
+          "y": 58.0
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "PILASTER_1",
+          "polygon": [
+            {
+              "x": 96.0,
+              "y": 47.5
+            },
+            {
+              "x": 120.0,
+              "y": 47.5
+            },
+            {
+              "x": 120.0,
+              "y": 58.0
+            },
+            {
+              "x": 96.0,
+              "y": 58.0
+            }
+          ]
+        }
+      ],
+      "occupant_load": 320,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": {
+        "x": 0.0,
+        "y": 23.75
+      },
+      "exit_portal": {
+        "x": 216.0,
+        "y": 23.75
+      },
+      "start_point": null,
+      "dead_end_anchor": null
+    }
+  ],
+  "doors": [],
+  "topology": []
+}

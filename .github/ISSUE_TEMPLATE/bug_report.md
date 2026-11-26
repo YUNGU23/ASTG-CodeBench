@@ -1,25 +1,25 @@
 ---
 name: Bug Report
-about: Report an incorrect ground truth label, geometric parsing failure, or oracle bug
+about: Report an incorrect ground-truth record, geometric operator edge case, or K3 verifier bug
 title: '[BUG]: '
 labels: 'bug'
 assignees: ''
 ---
 
-### Affected Case ID / Rule ID
-- **Case ID**: (e.g. `ASTG-US-CW-PASS-01`)
-- **Rule ID**: (e.g. `IBC_1020.2`)
+### Affected Case ID / Rule Family
+- **Case ID**: (e.g. `case_<32hex>`)
+- **Rule Family**: (`IBC_1020.3`, `IBC_1006.2.1`, or `A117_DOOR_MANEUVERING`)
 
 ### Expected vs. Actual Result
-- **Expected Compliance Label**: (PASS or FAIL)
-- **Actual Oracle Output**: (PASS or FAIL)
+- **Expected Verdict**: (`PASS`, `FAIL`, or `INDETERMINATE`)
+- **Actual Verifier Verdict**: (`PASS`, `FAIL`, or `INDETERMINATE`)
 
 ### Steps to Reproduce
 ```bash
-astg-bench audit data/v0.1/cases/<case_id>.json
+astg-bench audit data/v1.0/cases/<case_id>.json
 ```
 
 ### Environment
 - OS: (Windows / Linux / macOS)
 - Python Version:
-- ASTG-CodeBench Version: (e.g. 0.1.0)
+- ASTG-CodeBench Version: (e.g. `1.0.0-rc1`)

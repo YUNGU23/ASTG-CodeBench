@@ -1,79 +1,46 @@
-"""Benchmark evaluation runner for ASTG-CodeBench.
-
-Compares oracle results against expected labels to produce
-precision, recall, F1, and confusion matrix reports.
-"""
+"""Dataset loading and deterministic offline verification helpers."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from rich.console import Console
-from rich.table import Table
-
-from astg_codebench.schemas.layout import LayoutTestCase
-from astg_codebench.schemas.rule import BenchmarkMetrics
-from astg_codebench.engine.oracle import audit
-
-console = Console()
-
-
-def load_cases(data_dir: Path) -> list[LayoutTestCase]:
-    """Load all JSON test cases from a directory."""
-    cases = []
-    for f in sorted(data_dir.glob("*.json")):
-        with open(f, "r", encoding="utf-8") as fh:
-            raw = json.load(fh)
-        cases.append(LayoutTestCase.model_validate(raw))
-    return cases
+from astg_codebench.baselines.llm_evaluator import (
+    EvaluationSummary,
+    exact_mcnemar_pvalue,
+    format_markdown_table,
+    holm_bonferroni,
+    run_deterministic_baselines,
+    run_epsilon_sweep,
+)
+from astg_codebench.schemas.layout import GroundTruthRecord, LayoutTestCase
 
 
-def evaluate_oracle(cases: list[LayoutTestCase]) -> BenchmarkMetrics:
-    """Run the deterministic oracle on all cases and compute metrics."""
-    metrics = BenchmarkMetrics(total_cases=len(cases))
-
-    for case in cases:
-        result = audit(case)
-        predicted_fail = result.label == "FAIL"
-        expected_fail = case.expected_label == "FAIL"
-
-        if predicted_fail and expected_fail:
-            metrics.true_positives += 1
-        elif not predicted_fail and not expected_fail:
-            metrics.true_negatives += 1
-        elif predicted_fail and not expected_fail:
-            metrics.false_positives += 1
-        else:
-            metrics.false_negatives += 1
-
-    return metrics
+def load_suite(data_root: Path) -> tuple[list[LayoutTestCase], list[GroundTruthRecord]]:
+    """Load blind cases and independent out-of-band ground-truth records."""
+    gt_raw = json.loads((data_root / "ground_truth.json").read_text(encoding="utf-8"))
+    truths = [GroundTruthRecord.model_validate(item) for item in gt_raw]
+    cases_dir = data_root / "cases"
+    cases = [
+        LayoutTestCase.model_validate(json.loads((cases_dir / f"{g.case_id}.json").read_text(encoding="utf-8")))
+        for g in truths
+    ]
+    return cases, truths
 
 
-def print_report(metrics: BenchmarkMetrics) -> None:
-    """Print a formatted benchmark report to the console."""
-    table = Table(title="ASTG-CodeBench Oracle Evaluation Report", show_header=True)
-    table.add_column("Metric", style="bold")
-    table.add_column("Value", justify="right")
-
-    table.add_row("Total Cases", str(metrics.total_cases))
-    table.add_row("True Positives", str(metrics.true_positives))
-    table.add_row("True Negatives", str(metrics.true_negatives))
-    table.add_row("False Positives", str(metrics.false_positives))
-    table.add_row("False Negatives", str(metrics.false_negatives))
-    table.add_row("Precision", f"{metrics.precision:.4f}")
-    table.add_row("Recall", f"{metrics.recall:.4f}")
-    table.add_row("F1 Score", f"{metrics.f1:.4f}")
-    table.add_row("Accuracy", f"{metrics.accuracy:.4f}")
-
-    console.print(table)
-
-    # Life-safety false negative alert
-    if metrics.false_negatives > 0:
-        console.print(
-            f"\n[bold red][WARN] WARNING: {metrics.false_negatives} false negative(s) detected. "
-            "Life-safety violations may have been missed.[/bold red]"
-        )
-    else:
-        console.print(
-            "\n[bold green][PASS] Zero false negatives - all violations correctly detected.[/bold green]"
-        )
+def evaluate_deterministic_suite(data_root: Path) -> dict:
+    """Run all deterministic offline comparators, exact McNemar tests, and epsilon sweep."""
+    cases, truths = load_suite(data_root)
+    summaries: list[EvaluationSummary] = run_deterministic_baselines(cases, truths)
+    astg = summaries[0]
+    raw_p = [exact_mcnemar_pvalue(astg.predictions, other.predictions) for other in summaries[1:]]
+    adj_p = holm_bonferroni(raw_p)
+    eps_sweep = run_epsilon_sweep(cases, truths)
+    return {
+        "summaries": summaries,
+        "markdown": format_markdown_table(summaries),
+        "mcnemar_vs_astg": [
+            {"comparator": summaries[i + 1].method, "p_raw": raw_p[i], "p_holm": adj_p[i]}
+            for i in range(len(raw_p))
+        ],
+        "epsilon_sweep": eps_sweep,
+    }

@@ -1,64 +1,84 @@
-"""Pydantic v2 data models for code-rule definitions and audit results."""
+"""Strong-Kleene (K3) interval semantics, witness schemas, and evaluation metrics."""
 from __future__ import annotations
-from enum import Enum
-from typing import Optional
+
+import math
+from typing import Any, Optional
 from pydantic import BaseModel, Field
 
-from .layout import ViolationSeverity
+from .layout import Verdict
+
+TOL = 1e-6
 
 
-class RuleCategory(str, Enum):
-    """Regulatory domain classification."""
-    EGRESS = "egress"
-    ACCESSIBILITY = "accessibility"
-    ENVIRONMENTAL = "environmental"
+def k3_gte(x_hat: Optional[float], theta: float, eps: float = 0.0) -> Verdict:
+    """Strong-Kleene lower-bound interval predicate for x >= theta."""
+    if x_hat is None or math.isnan(x_hat):
+        return Verdict.INDETERMINATE
+    if x_hat - eps >= theta - TOL:
+        return Verdict.PASS
+    if x_hat + eps < theta - TOL:
+        return Verdict.FAIL
+    return Verdict.INDETERMINATE
 
 
-class CodeRule(BaseModel):
-    """Definition of a single building-code compliance predicate."""
-    rule_id: str = Field(..., description="Unique rule identifier, e.g. 'IBC_1020.2'")
-    name: str = Field(..., description="Human-readable rule name")
-    category: RuleCategory
-    severity: ViolationSeverity
-    code_edition: str = Field(..., description="e.g., 'IBC 2024'")
-    section: str = Field(..., description="e.g., '1020.2'")
-    description: str = Field(..., description="Plain-language functional paraphrase of the requirement")
-    threshold_value: float
-    threshold_unit: str = "inches"
-    comparison: str = Field(..., description="'gte' for >= threshold, 'lte' for <= threshold")
-    source_note: str = Field(
-        default="Section identifier only. Full code text is copyrighted; consult the adopted edition.",
-        description="Copyright-safe provenance note",
-    )
+def k3_lte(x_hat: Optional[float], theta: float, eps: float = 0.0) -> Verdict:
+    """Strong-Kleene upper-bound interval predicate for x <= theta."""
+    if x_hat is None or math.isnan(x_hat):
+        return Verdict.INDETERMINATE
+    if x_hat + eps <= theta + TOL:
+        return Verdict.PASS
+    if x_hat - eps > theta + TOL:
+        return Verdict.FAIL
+    return Verdict.INDETERMINATE
 
 
-class Violation(BaseModel):
-    """A detected violation from the oracle or a system under test."""
-    rule_id: str
+def k3_and(verdicts: list[Verdict]) -> Verdict:
+    """Strong-Kleene conjunction: FAIL dominates INDETERMINATE dominates PASS."""
+    if any(v == Verdict.FAIL for v in verdicts):
+        return Verdict.FAIL
+    if any(v == Verdict.INDETERMINATE for v in verdicts):
+        return Verdict.INDETERMINATE
+    return Verdict.PASS
+
+
+class Witness(BaseModel):
+    """Structured clause-level counterexample or abstention witness."""
     element_id: str
-    measured_value: float
-    threshold_value: float
+    clause_id: str
+    zone_scope: str
+    verdict: Verdict
+    measured_low: Optional[float] = None
+    measured_high: Optional[float] = None
+    threshold: Optional[float] = None
+    deficit: Optional[float] = None
     units: str = "inches"
-    severity: ViolationSeverity
+    witness_geom: dict[str, Any] = Field(default_factory=dict)
     message: str = ""
 
 
 class AuditResult(BaseModel):
-    """Complete audit result for a single test case."""
+    """Complete deterministic precheck output for one case."""
     case_id: str
-    label: str = Field(..., pattern=r"^(PASS|FAIL)$")
-    violations: list[Violation] = Field(default_factory=list)
-    rules_evaluated: int = Field(..., ge=0)
-    oracle_version: str = ""
+    verdict: Verdict
+    witnesses: list[Witness] = Field(default_factory=list)
+    rule_verdicts: dict[str, Verdict] = Field(default_factory=dict)
+    rules_evaluated: int = 0
+    verifier_version: str = "astg_codebench v1.0.0-rc1"
 
 
 class BenchmarkMetrics(BaseModel):
-    """Aggregate benchmark evaluation metrics."""
-    total_cases: int
-    true_positives: int = 0
-    true_negatives: int = 0
-    false_positives: int = 0
-    false_negatives: int = 0
+    """Three-valued & life-safety benchmark evaluation metrics."""
+    total_cases: int = 0
+    paired_cases: int = 0
+    indeterminate_cases: int = 0
+    true_positives: int = 0   # Expected FAIL, predicted FAIL
+    true_negatives: int = 0   # Expected PASS, predicted PASS
+    false_positives: int = 0  # Expected PASS, predicted FAIL
+    false_negatives: int = 0  # Expected FAIL, predicted PASS
+    abstained_on_paired: int = 0
+    indeterminate_correct: int = 0
+    life_safety_fails: int = 0
+    life_safety_fn: int = 0
 
     @property
     def precision(self) -> float:
@@ -73,9 +93,20 @@ class BenchmarkMetrics(BaseModel):
     @property
     def f1(self) -> float:
         p, r = self.precision, self.recall
-        return 2 * p * r / (p + r) if (p + r) > 0 else 0.0
+        return 2.0 * p * r / (p + r) if (p + r) > 0 else 0.0
 
     @property
-    def accuracy(self) -> float:
-        total = self.total_cases
-        return (self.true_positives + self.true_negatives) / total if total > 0 else 0.0
+    def paired_accuracy(self) -> float:
+        return (self.true_positives + self.true_negatives) / self.paired_cases if self.paired_cases else 0.0
+
+    @property
+    def life_safety_fnr(self) -> float:
+        return self.life_safety_fn / self.life_safety_fails if self.life_safety_fails else 0.0
+
+    @property
+    def abstention_rate_paired(self) -> float:
+        return self.abstained_on_paired / self.paired_cases if self.paired_cases else 0.0
+
+    @property
+    def indeterminate_accuracy(self) -> float:
+        return self.indeterminate_correct / self.indeterminate_cases if self.indeterminate_cases else 0.0

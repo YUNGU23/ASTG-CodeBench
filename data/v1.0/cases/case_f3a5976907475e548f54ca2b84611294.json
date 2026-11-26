@@ -1,0 +1,86 @@
+{
+  "case_id": "case_f3a5976907475e548f54ca2b84611294",
+  "version": "1.0.0-rc1",
+  "seed": 1035,
+  "unit_type": "1BR",
+  "target_family": "IBC_1020.3",
+  "scope": {
+    "occupancy": "R-2",
+    "sprinklered": true,
+    "sprinkler_evacs": false,
+    "zone_scope": null,
+    "is_in_unit": false,
+    "measurement_eps_in": 0.0,
+    "measurement_eps_ft": 0.0
+  },
+  "spaces": [
+    {
+      "id": "C1",
+      "type": "corridor",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 216.0,
+          "y": 0.0
+        },
+        {
+          "x": 216.0,
+          "y": 64.0
+        },
+        {
+          "x": 0.0,
+          "y": 64.0
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": 60,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": {
+        "x": 0.0,
+        "y": 54.0
+      },
+      "exit_portal": {
+        "x": 216.0,
+        "y": 54.0
+      },
+      "start_point": null,
+      "dead_end_anchor": null
+    }
+  ],
+  "doors": [
+    {
+      "id": "D_CORR",
+      "from_space": "UNIT_1",
+      "to_space": "C1",
+      "hinge": {
+        "x": 84.0,
+        "y": -31.0
+      },
+      "latch_end": {
+        "x": 120.0,
+        "y": -31.0
+      },
+      "swing_into_space": "C1",
+      "swing_dir": 1,
+      "max_open_deg": 90.0,
+      "frame_stop_in": 2.0,
+      "leaf_thickness_in": 1.75,
+      "approach": null,
+      "approach_space": null,
+      "approach_normal": null,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "has_closer": null,
+      "has_latch": null,
+      "is_egress": false,
+      "is_accessible": false
+    }
+  ],
+  "topology": []
+}

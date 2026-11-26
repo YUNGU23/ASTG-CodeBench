@@ -1,0 +1,124 @@
+{
+  "case_id": "case_c0cd4811400d5c138aeef81327582988",
+  "version": "1.0.0-rc1",
+  "seed": 1082,
+  "unit_type": "Studio",
+  "target_family": "A117_DOOR_MANEUVERING",
+  "scope": {
+    "occupancy": "R-2",
+    "sprinklered": true,
+    "sprinkler_evacs": false,
+    "zone_scope": "dwelling_type_A",
+    "is_in_unit": true,
+    "measurement_eps_in": 0.0,
+    "measurement_eps_ft": 0.0
+  },
+  "spaces": [
+    {
+      "id": "HALL_1",
+      "type": "hallway",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 60.0,
+          "y": 0.0
+        },
+        {
+          "x": 60.0,
+          "y": 59.5
+        },
+        {
+          "x": 0.0,
+          "y": 59.5
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": null,
+      "zone_scope": "dwelling_type_A",
+      "is_in_unit": null,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": null,
+      "exit_portal": null,
+      "start_point": null,
+      "dead_end_anchor": null
+    },
+    {
+      "id": "ROOM_1",
+      "type": "bedroom",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": -120.0
+        },
+        {
+          "x": 120.0,
+          "y": -120.0
+        },
+        {
+          "x": 120.0,
+          "y": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": null,
+      "zone_scope": "dwelling_type_A",
+      "is_in_unit": null,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": null,
+      "exit_portal": null,
+      "start_point": null,
+      "dead_end_anchor": null
+    }
+  ],
+  "doors": [
+    {
+      "id": "D_ACC",
+      "from_space": "HALL_1",
+      "to_space": "ROOM_1",
+      "hinge": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "latch_end": {
+        "x": 36.0,
+        "y": 0.0
+      },
+      "swing_into_space": "ROOM_1",
+      "swing_dir": -1,
+      "max_open_deg": 90.0,
+      "frame_stop_in": 2.0,
+      "leaf_thickness_in": 1.75,
+      "approach": "front_pull",
+      "approach_space": "HALL_1",
+      "approach_normal": {
+        "x": 0.0,
+        "y": 1.0
+      },
+      "zone_scope": "dwelling_type_A",
+      "is_in_unit": true,
+      "has_closer": false,
+      "has_latch": false,
+      "is_egress": false,
+      "is_accessible": true
+    }
+  ],
+  "topology": [
+    {
+      "source": "HALL_1",
+      "target": "ROOM_1",
+      "via": "D_ACC",
+      "portal_point": null,
+      "is_egress": false,
+      "is_accessible": true
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "case_id": "case_52bd2d03f5945c96a33c22b6848c1d69",
+  "version": "1.0.0-rc1",
+  "seed": 1044,
+  "unit_type": "1BR",
+  "target_family": "IBC_1006.2.1",
+  "scope": {
+    "occupancy": "R-2",
+    "sprinklered": true,
+    "sprinkler_evacs": false,
+    "zone_scope": null,
+    "is_in_unit": false,
+    "measurement_eps_in": 0.0,
+    "measurement_eps_ft": 0.0
+  },
+  "spaces": [
+    {
+      "id": "R1",
+      "type": "living",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 120.0,
+          "y": 0.0
+        },
+        {
+          "x": 120.0,
+          "y": 120.0
+        },
+        {
+          "x": 0.0,
+          "y": 120.0
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": 12,
+      "zone_scope": null,
+      "is_in_unit": true,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": null,
+      "exit_portal": null,
+      "start_point": {
+        "x": 12.0,
+        "y": 24.0
+      },
+      "dead_end_anchor": null
+    },
+    {
+      "id": "C1",
+      "type": "corridor",
+      "polygon": [
+        {
+          "x": 120.0,
+          "y": 0.0
+        },
+        {
+          "x": 978.0,
+          "y": 0.0
+        },
+        {
+          "x": 978.0,
+          "y": 48.0
+        },
+        {
+          "x": 120.0,
+          "y": 48.0
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": 40,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": {
+        "x": 120.0,
+        "y": 24.0
+      },
+      "exit_portal": {
+        "x": 954.0,
+        "y": 48.0
+      },
+      "start_point": null,
+      "dead_end_anchor": null
+    },
+    {
+      "id": "C2",
+      "type": "corridor",
+      "polygon": [
+        {
+          "x": 930.0,
+          "y": 48.0
+        },
+        {
+          "x": 978.0,
+          "y": 48.0
+        },
+        {
+          "x": 978.0,
+          "y": 689.2373536136096
+        },
+        {
+          "x": 930.0,
+          "y": 689.2373536136096
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": 40,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": {
+        "x": 954.0,
+        "y": 48.0
+      },
+      "exit_portal": {
+        "x": 954.0,
+        "y": 689.2373536136096
+      },
+      "start_point": null,
+      "dead_end_anchor": null
+    },
+    {
+      "id": "STAIR_1",
+      "type": "stairwell",
+      "polygon": [
+        {
+          "x": 930.0,
+          "y": 689.2373536136096
+        },
+        {
+          "x": 1002.0,
+          "y": 689.2373536136096
+        },
+        {
+          "x": 1002.0,
+          "y": 761.2373536136096
+        },
+        {
+          "x": 930.0,
+          "y": 761.2373536136096
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": null,
+      "zone_scope": null,
+      "is_in_unit": null,
+      "is_accessible": true,
+      "is_dead_end": false,
+      "entry_portal": null,
+      "exit_portal": {
+        "x": 954.0,
+        "y": 689.2373536136096
+      },
+      "start_point": null,
+      "dead_end_anchor": null
+    }
+  ],
+  "doors": [],
+  "topology": [
+    {
+      "source": "R1",
+      "target": "C1",
+      "via": null,
+      "portal_point": {
+        "x": 120.0,
+        "y": 24.0
+      },
+      "is_egress": true,
+      "is_accessible": true
+    },
+    {
+      "source": "C1",
+      "target": "C2",
+      "via": null,
+      "portal_point": {
+        "x": 954.0,
+        "y": 48.0
+      },
+      "is_egress": true,
+      "is_accessible": true
+    },
+    {
+      "source": "C2",
+      "target": "STAIR_1",
+      "via": null,
+      "portal_point": {
+        "x": 954.0,
+        "y": 689.2373536136096
+      },
+      "is_egress": true,
+      "is_accessible": true
+    }
+  ]
+}

@@ -1,20 +1,26 @@
-"""Baseline evaluators and comparison models for ASTG-CodeBench."""
+"""Deterministic offline comparators and zero-fallback live API evaluators."""
 from __future__ import annotations
 
 from .llm_evaluator import (
-    BaselineModelType,
-    BaselineEvaluationResult,
-    evaluate_baseline,
-    run_benchmark_comparison,
-    generate_comparison_markdown_table,
-    generate_comparison_latex_table,
+    CasePrediction,
+    EvaluationSummary,
+    clopper_pearson_ci95,
+    evaluate_live_api,
+    exact_mcnemar_pvalue,
+    format_markdown_table,
+    holm_bonferroni,
+    run_deterministic_baselines,
+    run_epsilon_sweep,
 )
 
 __all__ = [
-    "BaselineModelType",
-    "BaselineEvaluationResult",
-    "evaluate_baseline",
-    "run_benchmark_comparison",
-    "generate_comparison_markdown_table",
-    "generate_comparison_latex_table",
+    "CasePrediction",
+    "EvaluationSummary",
+    "clopper_pearson_ci95",
+    "evaluate_live_api",
+    "exact_mcnemar_pvalue",
+    "format_markdown_table",
+    "holm_bonferroni",
+    "run_deterministic_baselines",
+    "run_epsilon_sweep",
 ]

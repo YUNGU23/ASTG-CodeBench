@@ -1,36 +1,6 @@
-# Limitations
+# Limitations & Precheck Scope Boundaries
 
-## Scope Limitations
-
-1. **Synthetic data only**: All test cases are procedurally generated.
-   They do not represent real permitted buildings or actual code violations
-   encountered in practice.
-
-2. **Narrow rule coverage**: Only 5 code predicates are implemented.
-   Real compliance review involves hundreds of interacting requirements
-   across structural, mechanical, electrical, plumbing, and fire protection codes.
-
-3. **Simplified geometry**: Spatial relationships use bounding-box approximations.
-   Real compliance checking requires precise CAD/BIM geometry with wall thicknesses,
-   structural elements, and 3D spatial relationships.
-
-4. **Single jurisdiction**: The v0.1 benchmark uses baseline model code thresholds.
-   It does not model state amendments or municipal overlay zones.
-
-5. **No performance-based codes**: Only prescriptive (dimensional threshold)
-   requirements are evaluated. Performance-based alternatives are not addressed.
-
-## Usage Limitations
-
-- This benchmark is a **research evaluation tool**, not a compliance checking system
-- Results should not be interpreted as legal determinations
-- Consult licensed professionals and locally adopted code editions for actual compliance
-- The oracle's simplified geometry model may not capture all real-world edge cases
-
-## Known Biases
-
-- Test cases are balanced (50% pass, 50% fail) by design; this does not
-  reflect the distribution of violations in real permitting workflows
-- All layouts use rectangular room geometries; irregular shapes are not represented
-- Accessibility paths are simplified to graph connectivity; actual route
-  geometry (turning radii, ramp slopes) is not modeled
+1. **Controlled synthetic 2D layouts**: All `N=140` test cases are parametrically generated 2D multifamily floor plans designed for controlled near-threshold stress testing ($\theta \pm \delta$), not permitted real-building CAD drawings or 3D IFC/BIM models.
+2. **Three pure-2D rule families**: Coverage is intentionally bounded to 3 geometric/topological rule families (`IBC_1020.3`, `IBC_1006.2.1`/`§1020.5`, `A117_DOOR_MANEUVERING`) that can be rigorously verified in 2D floor plans without unmodeled elevation/schedule inputs.
+3. **Model-code precheck only**: Thresholds reflect baseline U.S. model codes (IBC 2024, ICC A117.1-2017, 2010 ADA) and do not encode local state/municipal amendments.
+4. **No automated layout repair or statutory sign-off**: The verifier produces deterministic clause-level counterexample witnesses (`PASS | FAIL | INDETERMINATE`) for assistive human-in-the-loop prechecks; final statutory review remains solely with U.S.-licensed design professionals and the Authority Having Jurisdiction (AHJ).

@@ -1,177 +1,90 @@
-"""Command-line interface for ASTG-CodeBench."""
+"""Command-line interface for ASTG-CodeBench v1.0 (pure-2D building-code prechecks)."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Optional
 
 import typer
 from rich.console import Console
 
-app = typer.Typer(
-    name="astg-bench",
-    help="ASTG-CodeBench: Spatial compliance benchmark toolkit.",
-    add_completion=False,
-)
+app = typer.Typer(name="astg-bench", help="ASTG-CodeBench v1.0: Auditable 2D building-code precheck toolkit.", add_completion=False)
 console = Console()
-
-DATA_DIR = Path(__file__).parent.parent.parent / "data" / "v0.1" / "cases"
+DEFAULT_DATA_ROOT = Path(__file__).parent.parent.parent / "data" / "v1.0"
 
 
 @app.command()
-def audit(
-    case_file: Path = typer.Argument(..., help="Path to a single test case JSON file."),
+def generate(
+    output_root: Path = typer.Option(DEFAULT_DATA_ROOT, "--output-root", "-o"),
+    render_pngs: bool = typer.Option(False, "--render-pngs", help="Also auto-render blind CAD-style PNGs via matplotlib."),
 ) -> None:
-    """Run the compliance oracle on a single test case."""
-    import json
-    from astg_codebench.schemas.layout import LayoutTestCase
+    """Generate the N=140 blind 2D benchmark suite and out-of-band independent ground truth."""
+    from astg_codebench.generator import generate_all
+    from astg_codebench.render import render_blind_png
+
+    cases, truths = generate_all(output_root)
+    console.print(f"[green]Generated N={len(cases)} blind cases and {len(truths)} independent ground-truth records in {output_root}[/green]")
+    if render_pngs:
+        png_dir = output_root / "renders"
+        legible = 0
+        for c in cases:
+            stats = render_blind_png(c, png_dir / f"{c.case_id}.png")
+            if stats["legible_half_inch"]:
+                legible += 1
+        console.print(f"[green]Rendered {len(cases)} blind PNGs ({legible}/{len(cases)} verified >= 2.0 px/in at 1024px)[/green]")
+
+
+@app.command()
+def audit(case_file: Path = typer.Argument(..., help="Path to a blind case JSON file.")) -> None:
+    """Run the ASTG Typed IR + K3 verifier on one case."""
     from astg_codebench.engine.oracle import audit as run_audit
+    from astg_codebench.schemas.layout import LayoutTestCase
 
-    with open(case_file, "r", encoding="utf-8") as f:
-        raw = json.load(f)
-
-    case = LayoutTestCase.model_validate(raw)
-    result = run_audit(case)
-
-    console.print(f"\n[bold]Case:[/bold] {result.case_id}")
-    console.print(f"[bold]Label:[/bold] {result.label}")
-    console.print(f"[bold]Rules evaluated:[/bold] {result.rules_evaluated}")
-    console.print(f"[bold]Violations found:[/bold] {len(result.violations)}")
-
-    for v in result.violations:
-        severity_color = {
-            "life_safety": "red",
-            "civil_rights": "yellow",
-            "voluntary": "blue",
-        }.get(v.severity.value, "white")
-        console.print(
-            f"  [{severity_color}]* {v.rule_id}[/{severity_color}] "
-            f"{v.element_id}: {v.message}"
-        )
+    case = LayoutTestCase.model_validate(json.loads(case_file.read_text(encoding="utf-8")))
+    res = run_audit(case)
+    console.print(f"[bold]{res.case_id}[/bold] -> {res.verdict.value} ({len(res.witnesses)} witness(es))")
+    for w in res.witnesses:
+        console.print(f"  - [{w.verdict.value}] {w.clause_id} ({w.element_id}): {w.message}")
 
 
 @app.command()
-def evaluate(
-    data_dir: Optional[Path] = typer.Option(
-        None,
-        "--data-dir", "-d",
-        help="Directory containing test case JSON files.",
-    ),
+def evaluate(data_root: Path = typer.Option(DEFAULT_DATA_ROOT, "--data-root", "-d")) -> None:
+    """Evaluate all deterministic offline comparators + McNemar tests + epsilon sweep."""
+    from astg_codebench.evaluate import evaluate_deterministic_suite
+
+    report = evaluate_deterministic_suite(data_root)
+    console.print("\n" + report["markdown"] + "\n")
+    console.print("[bold]Paired Exact McNemar vs ASTG (Holm-Bonferroni):[/bold]")
+    for row in report["mcnemar_vs_astg"]:
+        console.print(f"  {row['comparator']}: p_raw={row['p_raw']:.3e}, p_holm={row['p_holm']:.3e}")
+    console.print("\n[bold]Epsilon Uncertainty Sweep (K3 Selective Risk):[/bold]")
+    for row in report["epsilon_sweep"]:
+        console.print(f"  eps={row['eps_in']}\" -> abstention={row['abstention_rate']:.3f}, selective_LS_FN={row['selective_life_safety_fn']}")
+
+
+@app.command("live-eval")
+def live_eval(
+    model: str = typer.Option(..., "--model", help="Pinned model snapshot ID (e.g., gpt-4.1-2025-04-14)."),
+    modality: str = typer.Option("json", "--modality", help="'json' or 'png'."),
+    data_root: Path = typer.Option(DEFAULT_DATA_ROOT, "--data-root", "-d"),
+    limit: Optional[int] = typer.Option(None, "--limit", help="Optional pilot case count (e.g., 10 for 12h pilot gate)."),
+    log_jsonl: Path = typer.Option(Path("runs/live_eval.jsonl"), "--log-jsonl"),
+    base_url: Optional[str] = typer.Option(None, "--base-url"),
 ) -> None:
-    """Run the benchmark evaluation on all test cases."""
-    from astg_codebench.evaluate import load_cases, evaluate_oracle, print_report
+    """Run pinned live multimodal API evaluation (temperature=0, ZERO synthetic fallback)."""
+    from astg_codebench.baselines.llm_evaluator import evaluate_live_api, format_markdown_table
+    from astg_codebench.evaluate import load_suite
 
-    target_dir = data_dir or DATA_DIR
-    if not target_dir.exists():
-        console.print(f"[red]Error: Data directory not found: {target_dir}[/red]")
-        raise typer.Exit(code=1)
-
-    cases = load_cases(target_dir)
-    if not cases:
-        console.print(f"[red]Error: No JSON test cases found in {target_dir}[/red]")
-        raise typer.Exit(code=1)
-
-    console.print(f"\nLoaded {len(cases)} test cases from {target_dir}")
-    metrics = evaluate_oracle(cases)
-    print_report(metrics)
-
-
-@app.command()
-def compare(
-    data_dir: Optional[Path] = typer.Option(
-        None,
-        "--data-dir", "-d",
-        help="Directory containing test case JSON files.",
-    ),
-    synthetic: bool = typer.Option(
-        True,
-        "--synthetic/--live",
-        help="Use deterministic empirical simulation (zero-cost) or live API query.",
-    ),
-    api_key: Optional[str] = typer.Option(
-        None,
-        "--api-key",
-        help="OpenAI API key (or set OPENAI_API_KEY environment variable).",
-    ),
-    export_markdown: Optional[Path] = typer.Option(
-        None,
-        "--export-markdown", "-m",
-        help="File path to save Markdown comparison table.",
-    ),
-    export_latex: Optional[Path] = typer.Option(
-        None,
-        "--export-latex", "-l",
-        help="File path to save Paper 2 LaTeX table.",
-    ),
-) -> None:
-    """Compare ASTG Symbolic Oracle against LLM baselines (Table 1 for Paper 2)."""
-    from rich.table import Table
-    from astg_codebench.evaluate import load_cases
-    from astg_codebench.baselines.llm_evaluator import (
-        run_benchmark_comparison,
-        generate_comparison_markdown_table,
-        generate_comparison_latex_table,
+    cases, truths = load_suite(data_root)
+    if limit is not None:
+        cases = cases[:limit]
+        truths = truths[:limit]
+    summary = evaluate_live_api(
+        cases=cases, truths=truths, model_name=model, modality=modality,
+        log_jsonl=log_jsonl, png_dir=data_root / "renders", base_url=base_url,
     )
-
-    target_dir = data_dir or DATA_DIR
-    if not target_dir.exists():
-        console.print(f"[red]Error: Data directory not found: {target_dir}[/red]")
-        raise typer.Exit(code=1)
-
-    cases = load_cases(target_dir)
-    if not cases:
-        console.print(f"[red]Error: No JSON test cases found in {target_dir}[/red]")
-        raise typer.Exit(code=1)
-
-    console.print(f"\n[bold cyan]Running ASTG-CodeBench Comparative Evaluation (N={len(cases)})[/bold cyan]")
-    results = run_benchmark_comparison(cases, api_key=api_key, synthetic=synthetic)
-
-    table = Table(
-        title="ASTG-CodeBench: Symbolic Oracle vs. Baseline Methods (Table 1)",
-        show_header=True,
-    )
-    table.add_column("Compliance Method", style="bold")
-    table.add_column("Paradigm")
-    table.add_column("Precision", justify="right")
-    table.add_column("Recall", justify="right")
-    table.add_column("F1 Score", justify="right")
-    table.add_column("Accuracy", justify="right")
-    table.add_column("Life-Safety FN", justify="right")
-    table.add_column("Latency / Case", justify="right")
-
-    for r in results:
-        m = r.metrics
-        paradigm = "Symbolic Graph" if "ASTG" in r.model_type.value else ("LLM" if "LLM" in r.model_type.value else "Heuristic")
-        fn_style = "bold red" if r.life_safety_false_negatives > 0 else "bold green"
-        fn_val = f"[{fn_style}]{r.life_safety_false_negatives} [FAIL][/{fn_style}]" if r.life_safety_false_negatives > 0 else "[bold green]0 [PASS][/bold green]"
-        latency_str = f"{r.avg_latency_ms:.1f} ms" if r.avg_latency_ms < 1000 else f"{r.avg_latency_ms/1000:.2f} s"
-
-        row_style = "bold" if "ASTG" in r.model_type.value else ""
-        table.add_row(
-            r.model_type.value,
-            paradigm,
-            f"{m.precision:.3f}",
-            f"{m.recall:.3f}",
-            f"{m.f1:.3f}",
-            f"{m.accuracy:.3f}",
-            fn_val,
-            latency_str,
-            style=row_style,
-        )
-
-    console.print(table)
-
-    md_table = generate_comparison_markdown_table(results)
-    latex_table = generate_comparison_latex_table(results)
-
-    if export_markdown:
-        export_markdown.write_text(md_table, encoding="utf-8")
-        console.print(f"[green]Saved Markdown table to: {export_markdown}[/green]")
-
-    if export_latex:
-        export_latex.write_text(latex_table, encoding="utf-8")
-        console.print(f"[green]Saved LaTeX table to: {export_latex}[/green]")
+    console.print("\n" + format_markdown_table([summary]))
 
 
 if __name__ == "__main__":
     app()
-

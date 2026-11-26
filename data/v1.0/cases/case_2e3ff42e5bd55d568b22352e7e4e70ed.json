@@ -1,0 +1,61 @@
+{
+  "case_id": "case_2e3ff42e5bd55d568b22352e7e4e70ed",
+  "version": "1.0.0-rc1",
+  "seed": 1076,
+  "unit_type": "1BR",
+  "target_family": "IBC_1006.2.1",
+  "scope": {
+    "occupancy": "R-2",
+    "sprinklered": true,
+    "sprinkler_evacs": false,
+    "zone_scope": null,
+    "is_in_unit": false,
+    "measurement_eps_in": 0.0,
+    "measurement_eps_ft": 0.0
+  },
+  "spaces": [
+    {
+      "id": "C_DEAD",
+      "type": "corridor",
+      "polygon": [
+        {
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "x": 660.0,
+          "y": 0.0
+        },
+        {
+          "x": 660.0,
+          "y": 48.0
+        },
+        {
+          "x": 0.0,
+          "y": 48.0
+        }
+      ],
+      "obstacles": [],
+      "occupant_load": 30,
+      "zone_scope": null,
+      "is_in_unit": false,
+      "is_accessible": true,
+      "is_dead_end": true,
+      "entry_portal": {
+        "x": 0.0,
+        "y": 24.0
+      },
+      "exit_portal": {
+        "x": 660.0,
+        "y": 24.0
+      },
+      "start_point": null,
+      "dead_end_anchor": {
+        "x": 0.0,
+        "y": 24.0
+      }
+    }
+  ],
+  "doors": [],
+  "topology": []
+}

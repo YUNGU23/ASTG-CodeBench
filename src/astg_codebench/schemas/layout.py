@@ -1,16 +1,31 @@
-"""Pydantic v2 data models for the Adjacency Spatial Topological Graph (ASTG).
+"""Pydantic v2 schemas for ASTG-CodeBench v1.0 (pure-2D building-code prechecks).
 
-These schemas define the canonical representation of multifamily floor-plan
-test cases used throughout the ASTG-CodeBench benchmark suite.
+Strictly separates public blind benchmark inputs (opaque UUID, 2D polygons,
+door geometry, and non-visual scope metadata) from independent analytic
+ground-truth records stored out-of-band.
 """
 from __future__ import annotations
+
 from enum import Enum
 from typing import Optional
 from pydantic import BaseModel, Field
 
 
+class Verdict(str, Enum):
+    """Strong-Kleene three-valued compliance verdict (K3)."""
+    PASS = "PASS"
+    FAIL = "FAIL"
+    INDETERMINATE = "INDETERMINATE"
+
+
+class RuleFamily(str, Enum):
+    """Three verified pure-2D statutory rule families."""
+    IBC_1020_3 = "IBC_1020.3"
+    IBC_1006_2_1 = "IBC_1006.2.1"
+    A117_DOOR_MANEUVERING = "A117_DOOR_MANEUVERING"
+
+
 class SpaceType(str, Enum):
-    """Functional classification of architectural spaces."""
     BEDROOM = "bedroom"
     LIVING = "living"
     KITCHEN = "kitchen"
@@ -19,101 +34,124 @@ class SpaceType(str, Enum):
     HALLWAY = "hallway"
     STAIRWELL = "stairwell"
     ENTRY = "entry"
-    CLOSET = "closet"
-    BALCONY = "balcony"
-    UTILITY = "utility"
 
 
-class DoorType(str, Enum):
-    """Door operation type affecting maneuvering clearance requirements."""
-    HINGED = "hinged"
-    SLIDING = "sliding"
-    POCKET = "pocket"
-    DOUBLE = "double"
+class ZoneScope(str, Enum):
+    """Statutory accessibility jurisdiction boundary."""
+    DWELLING_TYPE_A = "dwelling_type_A"  # IBC §1108.6.2.2.1 -> ICC A117.1-2017 §1103 / Table 404.2.3.2 (52" push)
+    DWELLING_TYPE_B = "dwelling_type_B"  # IBC §1108.6.2.2.2 -> ICC A117.1-2017 §1104.5.2.1 (31.75" clear)
+    PUBLIC_COMMON = "public_common"      # 2010 ADA Standards §404.2.3 / §404.2.4.1 (48" push)
 
 
-class ViolationSeverity(str, Enum):
-    """Regulatory severity classification."""
-    LIFE_SAFETY = "life_safety"       # IBC means-of-egress: mandatory
-    CIVIL_RIGHTS = "civil_rights"     # ADA/FHA accessibility: mandatory
-    VOLUNTARY = "voluntary"           # LEED/green criteria: optional
+class DoorApproach(str, Enum):
+    FRONT_PULL = "front_pull"
+    FRONT_PUSH = "front_push"
 
 
 class Point2D(BaseModel):
-    """A 2D coordinate point in inches."""
+    """2D Cartesian point in inches."""
     x: float
     y: float
 
 
+class Obstacle(BaseModel):
+    """Fixed 2D obstruction polygon inside a space (column, pilaster, chase)."""
+    id: str
+    polygon: list[Point2D] = Field(..., min_length=3)
+
+
 class Space(BaseModel):
-    """A named architectural space with geometry and attributes."""
-    id: str = Field(..., description="Unique space identifier (e.g., 'R1', 'C1')")
+    """2D architectural space polygon without precomputed compliance scalars."""
+    id: str
     type: SpaceType
-    polygon: list[Point2D] = Field(..., min_length=3, description="Boundary polygon vertices in inches")
-    area_sf: float = Field(..., gt=0, description="Floor area in square feet")
-    clear_width_in: Optional[float] = Field(None, description="Minimum clear width in inches (corridors)")
-    occupant_load: Optional[int] = Field(None, ge=0, description="Calculated occupant load")
-    has_window: bool = Field(False, description="Whether space has an exterior window")
-    window_area_sf: Optional[float] = Field(None, ge=0, description="Window glazing area in sq ft")
-    is_accessible: bool = Field(True, description="Whether space is on an accessible route")
+    polygon: list[Point2D] = Field(..., min_length=3)
+    obstacles: list[Obstacle] = Field(default_factory=list)
+    occupant_load: Optional[int] = Field(None, ge=0)
+    zone_scope: Optional[ZoneScope] = None
+    is_in_unit: Optional[bool] = None
+    is_accessible: bool = True
+    is_dead_end: bool = False
+    entry_portal: Optional[Point2D] = None
+    exit_portal: Optional[Point2D] = None
+    start_point: Optional[Point2D] = None
+    dead_end_anchor: Optional[Point2D] = None
 
 
 class Door(BaseModel):
-    """A door connecting two spaces with accessibility-relevant dimensions."""
-    id: str = Field(..., description="Unique door identifier")
-    from_space: str = Field(..., description="Source space ID")
-    to_space: str = Field(..., description="Destination space ID")
-    door_type: DoorType = DoorType.HINGED
-    clear_opening_in: float = Field(..., gt=0, description="Clear opening width in inches")
-    latch_clearance_in: Optional[float] = Field(None, ge=0, description="Latch-side maneuvering clearance in inches")
+    """2D hinged door geometry and accessibility/egress scope metadata."""
+    id: str
+    from_space: str
+    to_space: str
+    hinge: Point2D
+    latch_end: Point2D
+    swing_into_space: str
+    swing_dir: int = Field(1, description="+1 for CCW swing from closed leaf, -1 for CW")
+    max_open_deg: float = Field(90.0, gt=0, le=180.0)
+    frame_stop_in: float = Field(2.0, ge=0.0, description="Stop/leaf thickness deducted at 90 deg for clear width")
+    leaf_thickness_in: float = Field(1.75, gt=0.0)
+    approach: Optional[DoorApproach] = None
+    approach_space: Optional[str] = None
+    approach_normal: Optional[Point2D] = Field(
+        None, description="Unit vector pointing from door plane into the approach maneuvering side"
+    )
+    zone_scope: Optional[ZoneScope] = None
+    is_in_unit: Optional[bool] = None
+    has_closer: Optional[bool] = None
+    has_latch: Optional[bool] = None
+    is_egress: bool = False
+    is_accessible: bool = True
 
 
 class TopologyEdge(BaseModel):
-    """An edge in the spatial adjacency graph."""
+    """Directed adjacency edge connecting two spaces through a 2D portal."""
     source: str
     target: str
-    via: Optional[str] = Field(None, description="Door ID connecting these spaces")
-    is_egress: bool = Field(False, description="Whether this edge is part of an egress route")
-    is_accessible: bool = Field(True, description="Whether this edge is on an accessible route")
+    via: Optional[str] = None
+    portal_point: Optional[Point2D] = None
+    is_egress: bool = False
+    is_accessible: bool = True
 
 
-class Jurisdiction(BaseModel):
-    """Regulatory jurisdiction and code edition metadata."""
-    country: str = "US"
-    code_edition: str = Field(..., description="e.g., 'IBC 2024'")
-    section: str = Field(..., description="e.g., '1020.2'")
-    source_url: Optional[str] = Field(None, description="Public URL for code reference")
-
-
-class ExpectedViolation(BaseModel):
-    """A ground-truth violation annotation."""
-    rule_id: str = Field(..., description="e.g., 'IBC_1020.2'")
-    element: str = Field(..., description="ID of the violating space or door")
-    measured: float = Field(..., description="Actual measured value")
-    threshold: float = Field(..., description="Code-required minimum or maximum")
-    units: str = "inches"
-    severity: ViolationSeverity
-
-
-class CaseProvenance(BaseModel):
-    """Generation provenance for reproducibility."""
-    generation_method: str = "parametric_perturbation"
-    base_typology: str = Field(..., description="e.g., 'US_2BR_double_loaded_corridor'")
-    mutation: str = Field(..., description="e.g., 'corridor_width_minus_1in'")
+class ScopeMetadata(BaseModel):
+    """Non-visual statutory context supplied identically to PNG and JSON modalities."""
+    occupancy: str = "R-2"
+    sprinklered: Optional[bool] = None
+    sprinkler_evacs: Optional[bool] = None
+    zone_scope: Optional[ZoneScope] = None
+    is_in_unit: Optional[bool] = None
+    measurement_eps_in: float = Field(0.0, ge=0.0)
+    measurement_eps_ft: float = Field(0.0, ge=0.0)
 
 
 class LayoutTestCase(BaseModel):
-    """A complete ASTG-CodeBench test case with geometry, topology, and ground truth."""
-    case_id: str = Field(..., pattern=r"^ASTG-US-[A-Z]{2,4}-(?:PASS|FAIL)-\d{2}$")
-    version: str = "0.1.0"
-    seed: int = Field(..., description="Deterministic random seed for reproducibility")
-    jurisdiction: Jurisdiction
-    building_type: str = "R-2 Multifamily"
-    unit_type: str = Field(..., description="e.g., '1BR', '2BR', 'STUDIO'")
+    """Blind, label-free 2D benchmark input case with opaque UUID identifier."""
+    case_id: str = Field(..., pattern=r"^case_[0-9a-f]{32}$")
+    version: str = "1.0.0-rc1"
+    seed: int
+    unit_type: str = Field(..., pattern=r"^(Studio|1BR|2BR|3BR)$")
+    target_family: RuleFamily
+    scope: ScopeMetadata
     spaces: list[Space] = Field(..., min_length=1)
     doors: list[Door] = Field(default_factory=list)
     topology: list[TopologyEdge] = Field(default_factory=list)
-    expected_label: str = Field(..., pattern=r"^(PASS|FAIL)$")
-    expected_violations: list[ExpectedViolation] = Field(default_factory=list)
-    oracle_version: Optional[str] = None
-    provenance: CaseProvenance
+
+    def to_public_payload(self) -> dict:
+        """Return de-scalared, ground-truth-free JSON payload for VLM/LLM evaluation."""
+        return self.model_dump(mode="json")
+
+
+class GroundTruthRecord(BaseModel):
+    """Independent out-of-band ground-truth record derived from analytic template formulas."""
+    case_id: str = Field(..., pattern=r"^case_[0-9a-f]{32}$")
+    pair_id: str
+    rule_family: RuleFamily
+    unit_type: str
+    expected_verdict: Verdict
+    is_indeterminate_case: bool = False
+    delta_value: Optional[float] = None
+    delta_units: str = "inches"
+    analytic_measured: Optional[float] = None
+    analytic_threshold: Optional[float] = None
+    analytic_formula: str
+    life_safety: bool
+    notes: str = ""

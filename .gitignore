@@ -49,3 +49,7 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local generated PNG renders & live API run logs
+data/v1.0/renders/
+runs/

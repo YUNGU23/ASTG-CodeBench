@@ -1,0 +1,141 @@
+case_id,pair_id,rule_family,unit_type,expected_verdict,delta_value,delta_units,analytic_measured,analytic_threshold,life_safety,analytic_formula
+case_d5b675e92c8650d0b8065e584ac1c585,P_CORR_01,IBC_1020.3,Studio,PASS,0.5,inches,44.5,44.0,True,"outer_w(54.0) - pilaster(9.50) = 44.5 vs max(table, factor*OL)=44.0"
+case_31412f1cdb195626ba0eb4cb17885ba6,P_CORR_01,IBC_1020.3,Studio,FAIL,-0.5,inches,43.5,44.0,True,"outer_w(54.0) - pilaster(10.50) = 43.5 vs max(table, factor*OL)=44.0"
+case_4eb8846ff7705e24884593e74bd5f962,P_CORR_02,IBC_1020.3,1BR,PASS,1.0,inches,45.0,44.0,True,"outer_w(54.0) - pilaster(9.00) = 45.0 vs max(table, factor*OL)=44.0"
+case_505b833d1bb95985b4a9ee8640ffe03b,P_CORR_02,IBC_1020.3,1BR,FAIL,-1.0,inches,43.0,44.0,True,"outer_w(54.0) - pilaster(11.00) = 43.0 vs max(table, factor*OL)=44.0"
+case_50f7fa87367f54acabc3f3e72bf1b9d4,P_CORR_03,IBC_1020.3,2BR,PASS,2.0,inches,46.0,44.0,True,"outer_w(56.0) - pilaster(10.00) = 46.0 vs max(table, factor*OL)=44.0"
+case_b53a8fde29bb5e849b58c89291853d7d,P_CORR_03,IBC_1020.3,2BR,FAIL,-2.0,inches,42.0,44.0,True,"outer_w(56.0) - pilaster(14.00) = 42.0 vs max(table, factor*OL)=44.0"
+case_cc9e6a3cc35f59e19852082d79e1d651,P_CORR_04,IBC_1020.3,3BR,PASS,0.5,inches,44.5,44.0,True,"outer_w(54.0) - pilaster(9.50) = 44.5 vs max(table, factor*OL)=44.0"
+case_1059e9a82b295f1d991286770dfbba07,P_CORR_04,IBC_1020.3,3BR,FAIL,-0.5,inches,43.5,44.0,True,"outer_w(54.0) - pilaster(10.50) = 43.5 vs max(table, factor*OL)=44.0"
+case_1689842748dd59a1814da37543906927,P_CORR_05,IBC_1020.3,Studio,PASS,1.0,inches,45.0,44.0,True,"outer_w(54.0) - pilaster(9.00) = 45.0 vs max(table, factor*OL)=44.0"
+case_5806e87829e85eecb5c4453baf86b349,P_CORR_05,IBC_1020.3,Studio,FAIL,-1.0,inches,43.0,44.0,True,"outer_w(54.0) - pilaster(11.00) = 43.0 vs max(table, factor*OL)=44.0"
+case_a3eb8c40c8525d89a3eb4be1a328e04d,P_CORR_06,IBC_1020.3,1BR,PASS,0.5,inches,36.5,36.0,True,"outer_w(46.0) - pilaster(9.50) = 36.5 vs max(table, factor*OL)=36.0"
+case_6baf7af2d3175187935a1c2544dd878b,P_CORR_06,IBC_1020.3,1BR,FAIL,-0.5,inches,35.5,36.0,True,"outer_w(46.0) - pilaster(10.50) = 35.5 vs max(table, factor*OL)=36.0"
+case_656bb2bb6fca5b5d87920d04296e0e65,P_CORR_07,IBC_1020.3,2BR,PASS,1.0,inches,37.0,36.0,True,"outer_w(46.0) - pilaster(9.00) = 37.0 vs max(table, factor*OL)=36.0"
+case_1dc254ee5b095ebead4d3acc5738bace,P_CORR_07,IBC_1020.3,2BR,FAIL,-1.0,inches,35.0,36.0,True,"outer_w(46.0) - pilaster(11.00) = 35.0 vs max(table, factor*OL)=36.0"
+case_9cfa8461a8f8596eaa814e0925653147,P_CORR_08,IBC_1020.3,3BR,PASS,2.0,inches,38.0,36.0,True,"outer_w(46.0) - pilaster(8.00) = 38.0 vs max(table, factor*OL)=36.0"
+case_f04e904f65c55a96bfe58fe594d0135c,P_CORR_08,IBC_1020.3,3BR,FAIL,-2.0,inches,34.0,36.0,True,"outer_w(46.0) - pilaster(12.00) = 34.0 vs max(table, factor*OL)=36.0"
+case_af91ee03279d5d65be2c5aa9f177c772,P_CORR_09,IBC_1020.3,Studio,PASS,1.0,inches,49.0,48.0,True,"outer_w(58.0) - pilaster(9.00) = 49.0 vs max(table, factor*OL)=48.0"
+case_9d1805bf3c7e59d6b78df77e74c9c8bf,P_CORR_09,IBC_1020.3,Studio,FAIL,-1.0,inches,47.0,48.0,True,"outer_w(58.0) - pilaster(11.00) = 47.0 vs max(table, factor*OL)=48.0"
+case_1e2193ce9337560680bc5d6f971796c6,P_CORR_10,IBC_1020.3,1BR,PASS,0.5,inches,48.5,48.0,True,"outer_w(58.0) - pilaster(9.50) = 48.5 vs max(table, factor*OL)=48.0"
+case_d58bfb57c5405493816f878327009ef3,P_CORR_10,IBC_1020.3,1BR,FAIL,-0.5,inches,47.5,48.0,True,"outer_w(58.0) - pilaster(10.50) = 47.5 vs max(table, factor*OL)=48.0"
+case_626db9ac30e955b8a73a32db32df1027,P_CORR_11,IBC_1020.3,2BR,PASS,0.5,inches,22.5,22.0,True,corr_w(56.0) - leaf(33.5) at 90deg = 22.5 vs 0.5*44=22.0
+case_d3d9ff10f9e6561592b6049ab4f6ffae,P_CORR_11,IBC_1020.3,2BR,FAIL,-0.5,inches,21.5,22.0,True,corr_w(56.0) - leaf(34.5) at 90deg = 21.5 vs 0.5*44=22.0
+case_7368a350ea875d55995e6192b1972127,P_CORR_12,IBC_1020.3,3BR,PASS,1.0,inches,23.0,22.0,True,corr_w(56.0) - leaf(33.0) at 90deg = 23.0 vs 0.5*44=22.0
+case_70222d91105858a0840bb873cefc4141,P_CORR_12,IBC_1020.3,3BR,FAIL,-1.0,inches,21.0,22.0,True,corr_w(56.0) - leaf(35.0) at 90deg = 21.0 vs 0.5*44=22.0
+case_5130d8152dd65acf8e7a34f533fb5540,P_CORR_13,IBC_1020.3,Studio,PASS,2.0,inches,24.0,22.0,True,corr_w(56.0) - leaf(32.0) at 90deg = 24.0 vs 0.5*44=22.0
+case_7fdd037e50215023853b166ace5750c0,P_CORR_13,IBC_1020.3,Studio,FAIL,-2.0,inches,20.0,22.0,True,corr_w(56.0) - leaf(36.0) at 90deg = 20.0 vs 0.5*44=22.0
+case_039a35b33cbf558d8f129c457bd73125,P_CORR_14,IBC_1020.3,1BR,PASS,0.5,inches,22.5,22.0,True,corr_w(56.0) - leaf(33.5) at 90deg = 22.5 vs 0.5*44=22.0
+case_63dd15f0f7ea5dc997af6be628784f40,P_CORR_14,IBC_1020.3,1BR,FAIL,-0.5,inches,21.5,22.0,True,corr_w(56.0) - leaf(34.5) at 90deg = 21.5 vs 0.5*44=22.0
+case_8bd23589d7c250ed8c4cff9c2eeb1cfd,P_CORR_15,IBC_1020.3,2BR,PASS,1.0,inches,23.0,22.0,True,corr_w(56.0) - leaf(33.0) at 90deg = 23.0 vs 0.5*44=22.0
+case_493559eff5765bfb805747d4a3f180ab,P_CORR_15,IBC_1020.3,2BR,FAIL,-1.0,inches,21.0,22.0,True,corr_w(56.0) - leaf(35.0) at 90deg = 21.0 vs 0.5*44=22.0
+case_7acdf352f34d5347bca96b88f22bc046,P_CORR_16,IBC_1020.3,3BR,PASS,-0.5,inches,6.5,7.0,True,leaf(36.0) - alcove(29.5) = 6.5 vs 7.0in open limit
+case_21fc5635dfa256049b53b46f86b651cc,P_CORR_16,IBC_1020.3,3BR,FAIL,0.5,inches,7.5,7.0,True,leaf(36.0) - alcove(28.5) = 7.5 vs 7.0in open limit
+case_43ed022e88f155719803000a010acb43,P_CORR_17,IBC_1020.3,Studio,PASS,-1.0,inches,6.0,7.0,True,leaf(36.0) - alcove(30.0) = 6.0 vs 7.0in open limit
+case_d808ebd09b1e5a418f4f5bd7489272b4,P_CORR_17,IBC_1020.3,Studio,FAIL,1.0,inches,8.0,7.0,True,leaf(36.0) - alcove(28.0) = 8.0 vs 7.0in open limit
+case_f3a5976907475e548f54ca2b84611294,P_CORR_18,IBC_1020.3,1BR,PASS,-2.0,inches,5.0,7.0,True,leaf(36.0) - alcove(31.0) = 5.0 vs 7.0in open limit
+case_811009390829512c9d15ecf096c6281a,P_CORR_18,IBC_1020.3,1BR,FAIL,2.0,inches,9.0,7.0,True,leaf(36.0) - alcove(27.0) = 9.0 vs 7.0in open limit
+case_1b45ab117bd557c39b62e800a9cd9ec0,P_CORR_19,IBC_1020.3,2BR,PASS,,scope,0.0,7.0,True,R-2 dwelling-unit exception (exempt) vs public corridor (36in > 7in)
+case_9754f70f876256d5b988499fea98a3b2,P_CORR_19,IBC_1020.3,2BR,FAIL,,scope,36.0,7.0,True,R-2 dwelling-unit exception (exempt) vs public corridor (36in > 7in)
+case_bcf25af644e25219822b5de865bbc65a,P_CORR_20,IBC_1020.3,3BR,PASS,,scope,0.0,7.0,True,R-2 dwelling-unit exception (exempt) vs public corridor (36in > 7in)
+case_8b983fddb64a5485a0d87f3bb6025e9a,P_CORR_20,IBC_1020.3,3BR,FAIL,,scope,36.0,7.0,True,R-2 dwelling-unit exception (exempt) vs public corridor (36in > 7in)
+case_10708c4a85d5544aabd87914941d7e7a,P_EG_01,IBC_1006.2.1,Studio,PASS,-2.0,feet,123.0,125.0,True,L-corridor reflex-corner Euclidean path = 123.0 ft vs 125.0 ft (R-2 sprinklered)
+case_087c652eb2b258c39a6d21ab290e1ba5,P_EG_01,IBC_1006.2.1,Studio,FAIL,2.0,feet,127.0,125.0,True,L-corridor reflex-corner Euclidean path = 127.0 ft vs 125.0 ft (R-2 sprinklered)
+case_a0dded52e2b852979c3608f175a6d6d8,P_EG_02,IBC_1006.2.1,1BR,PASS,-5.0,feet,120.0,125.0,True,L-corridor reflex-corner Euclidean path = 120.0 ft vs 125.0 ft (R-2 sprinklered)
+case_52bd2d03f5945c96a33c22b6848c1d69,P_EG_02,IBC_1006.2.1,1BR,FAIL,5.0,feet,130.0,125.0,True,L-corridor reflex-corner Euclidean path = 130.0 ft vs 125.0 ft (R-2 sprinklered)
+case_50ac1c0883a35c0380d24e3ae9a4164e,P_EG_03,IBC_1006.2.1,2BR,PASS,-10.0,feet,115.0,125.0,True,L-corridor reflex-corner Euclidean path = 115.0 ft vs 125.0 ft (R-2 sprinklered)
+case_f929d75d81e654979565772348dc1884,P_EG_03,IBC_1006.2.1,2BR,FAIL,10.0,feet,135.0,125.0,True,L-corridor reflex-corner Euclidean path = 135.0 ft vs 125.0 ft (R-2 sprinklered)
+case_1d7ec7f9389551318b5e3e2409def2a6,P_EG_04,IBC_1006.2.1,3BR,PASS,-2.0,feet,123.0,125.0,True,L-corridor reflex-corner Euclidean path = 123.0 ft vs 125.0 ft (R-2 sprinklered)
+case_0d72e7e4aa5a536e97b4ed7287563504,P_EG_04,IBC_1006.2.1,3BR,FAIL,2.0,feet,127.0,125.0,True,L-corridor reflex-corner Euclidean path = 127.0 ft vs 125.0 ft (R-2 sprinklered)
+case_7b5cb794c54e5b9980935fcdbb7ba6b2,P_EG_05,IBC_1006.2.1,Studio,PASS,-5.0,feet,120.0,125.0,True,L-corridor reflex-corner Euclidean path = 120.0 ft vs 125.0 ft (R-2 sprinklered)
+case_a56a1d74e47758f9ba8f66308cfb63b8,P_EG_05,IBC_1006.2.1,Studio,FAIL,5.0,feet,130.0,125.0,True,L-corridor reflex-corner Euclidean path = 130.0 ft vs 125.0 ft (R-2 sprinklered)
+case_f9c2414509d15b4e9bcc5e3cb6df8560,P_EG_06,IBC_1006.2.1,1BR,PASS,-10.0,feet,115.0,125.0,True,L-corridor reflex-corner Euclidean path = 115.0 ft vs 125.0 ft (R-2 sprinklered)
+case_3d0bb55c21f75357b8b93f9da1a500b3,P_EG_06,IBC_1006.2.1,1BR,FAIL,10.0,feet,135.0,125.0,True,L-corridor reflex-corner Euclidean path = 135.0 ft vs 125.0 ft (R-2 sprinklered)
+case_60a289afe19959c48c63274b019cf4ba,P_EG_07,IBC_1006.2.1,2BR,PASS,-2.0,feet,123.0,125.0,True,L-corridor reflex-corner Euclidean path = 123.0 ft vs 125.0 ft (R-2 sprinklered)
+case_947ed9e070585fbe9ce1defde702a53c,P_EG_07,IBC_1006.2.1,2BR,FAIL,2.0,feet,127.0,125.0,True,L-corridor reflex-corner Euclidean path = 127.0 ft vs 125.0 ft (R-2 sprinklered)
+case_09c987161aa85e3e8a7ba704d8a91cef,P_EG_08,IBC_1006.2.1,3BR,PASS,-5.0,feet,120.0,125.0,True,L-corridor reflex-corner Euclidean path = 120.0 ft vs 125.0 ft (R-2 sprinklered)
+case_0e74354027de5564b28b8ebd0126df7c,P_EG_08,IBC_1006.2.1,3BR,FAIL,5.0,feet,130.0,125.0,True,L-corridor reflex-corner Euclidean path = 130.0 ft vs 125.0 ft (R-2 sprinklered)
+case_e2f443abff0153459a8324851d0e0851,P_EG_09,IBC_1006.2.1,Studio,PASS,-10.0,feet,115.0,125.0,True,L-corridor reflex-corner Euclidean path = 115.0 ft vs 125.0 ft (R-2 sprinklered)
+case_4dc2f151a5105e86b6c7512c92aeb3a8,P_EG_09,IBC_1006.2.1,Studio,FAIL,10.0,feet,135.0,125.0,True,L-corridor reflex-corner Euclidean path = 135.0 ft vs 125.0 ft (R-2 sprinklered)
+case_d0985fe41ab053e9968c01a5dc1265d3,P_EG_10,IBC_1006.2.1,1BR,PASS,-2.0,feet,123.0,125.0,True,L-corridor reflex-corner Euclidean path = 123.0 ft vs 125.0 ft (R-2 sprinklered)
+case_014a6b1206a55afcb815104764cbc7b7,P_EG_10,IBC_1006.2.1,1BR,FAIL,2.0,feet,127.0,125.0,True,L-corridor reflex-corner Euclidean path = 127.0 ft vs 125.0 ft (R-2 sprinklered)
+case_354b263ebcbe50dc95fec7298ef76258,P_EG_11,IBC_1006.2.1,2BR,PASS,-5.0,feet,120.0,125.0,True,L-corridor reflex-corner Euclidean path = 120.0 ft vs 125.0 ft (R-2 sprinklered)
+case_735e8635acb2588cb1215790891fe8a0,P_EG_11,IBC_1006.2.1,2BR,FAIL,5.0,feet,130.0,125.0,True,L-corridor reflex-corner Euclidean path = 130.0 ft vs 125.0 ft (R-2 sprinklered)
+case_fb29869596c154a6b2da42282313cc25,P_EG_12,IBC_1006.2.1,3BR,PASS,-10.0,feet,115.0,125.0,True,L-corridor reflex-corner Euclidean path = 115.0 ft vs 125.0 ft (R-2 sprinklered)
+case_49da270c7b3b5d19b7960e322c70dfde,P_EG_12,IBC_1006.2.1,3BR,FAIL,10.0,feet,135.0,125.0,True,L-corridor reflex-corner Euclidean path = 135.0 ft vs 125.0 ft (R-2 sprinklered)
+case_c90c4ea055dc582ea3f52a7e3a78aaba,P_EG_13,IBC_1006.2.1,Studio,PASS,,boolean,55.0,125.0,True,Table 1006.2.1 R-2 sprinklered (<=125ft) vs unsprinklered (NP)
+case_55fec9f5825a5fd1af93808cd65eec12,P_EG_13,IBC_1006.2.1,Studio,FAIL,,boolean,55.0,0.0,True,Table 1006.2.1 R-2 sprinklered (<=125ft) vs unsprinklered (NP)
+case_ff5238da03d154a28d9ab208929bbdd3,P_EG_14,IBC_1006.2.1,1BR,PASS,,boolean,65.0,125.0,True,Table 1006.2.1 R-2 sprinklered (<=125ft) vs unsprinklered (NP)
+case_9331d039bf2d533484971a2810669178,P_EG_14,IBC_1006.2.1,1BR,FAIL,,boolean,65.0,0.0,True,Table 1006.2.1 R-2 sprinklered (<=125ft) vs unsprinklered (NP)
+case_e3d2a3580d4f5783b99ccb7577485c84,P_EG_15,IBC_1006.2.1,2BR,PASS,0.0,occupants,20.0,20.0,True,Table 1006.2.1 R-2 single-exit OL=20 vs max 20
+case_fb381e116a72522eafd799cd36f7b4bb,P_EG_15,IBC_1006.2.1,2BR,FAIL,1.0,occupants,21.0,20.0,True,Table 1006.2.1 R-2 single-exit OL=21 vs max 20
+case_e770265263015c0b854c17c7aa3c082e,P_EG_16,IBC_1006.2.1,3BR,PASS,0.0,occupants,20.0,20.0,True,Table 1006.2.1 R-2 single-exit OL=20 vs max 20
+case_3db7ec4bb14f5ca084402670d7ece9a1,P_EG_16,IBC_1006.2.1,3BR,FAIL,2.0,occupants,22.0,20.0,True,Table 1006.2.1 R-2 single-exit OL=22 vs max 20
+case_e60d5dadf5ff5f7891ef95cea55d6347,P_EG_17,IBC_1006.2.1,Studio,PASS,-2.0,feet,48.0,50.0,True,§1020.5 dead-end 48.0 ft vs 50.0 ft (sprinklered=True)
+case_bad2e0de542256aa88ea4673ad81fa78,P_EG_17,IBC_1006.2.1,Studio,FAIL,2.0,feet,52.0,50.0,True,§1020.5 dead-end 52.0 ft vs 50.0 ft (sprinklered=True)
+case_338b7561b0fc59c68763abc452aaec8e,P_EG_18,IBC_1006.2.1,1BR,PASS,-5.0,feet,45.0,50.0,True,§1020.5 dead-end 45.0 ft vs 50.0 ft (sprinklered=True)
+case_2e3ff42e5bd55d568b22352e7e4e70ed,P_EG_18,IBC_1006.2.1,1BR,FAIL,5.0,feet,55.0,50.0,True,§1020.5 dead-end 55.0 ft vs 50.0 ft (sprinklered=True)
+case_bd6695a225fa59b8a3d05285c3316c06,P_EG_19,IBC_1006.2.1,2BR,PASS,-2.0,feet,18.0,20.0,True,§1020.5 dead-end 18.0 ft vs 20.0 ft (sprinklered=False)
+case_b57d83a10ce55c359fa88b3277056da0,P_EG_19,IBC_1006.2.1,2BR,FAIL,2.0,feet,22.0,20.0,True,§1020.5 dead-end 22.0 ft vs 20.0 ft (sprinklered=False)
+case_a02d77b8d1d95df3994fc0760a842f6d,P_EG_20,IBC_1006.2.1,3BR,PASS,-5.0,feet,15.0,20.0,True,§1020.5 dead-end 15.0 ft vs 20.0 ft (sprinklered=False)
+case_d92c6252bb625826b94603c347d01b2e,P_EG_20,IBC_1006.2.1,3BR,FAIL,5.0,feet,25.0,20.0,True,§1020.5 dead-end 25.0 ft vs 20.0 ft (sprinklered=False)
+case_1b26a5cda45c57ae93eff917cc74651a,P_DOOR_01,A117_DOOR_MANEUVERING,Studio,PASS,0.5,inches,60.5,60.0,False,front_pull depth=60.5 vs 60.0 (dwelling_type_A)
+case_c0cd4811400d5c138aeef81327582988,P_DOOR_01,A117_DOOR_MANEUVERING,Studio,FAIL,-0.5,inches,59.5,60.0,False,front_pull depth=59.5 vs 60.0 (dwelling_type_A)
+case_eae100b56db8547abacdb2b9e36bf638,P_DOOR_02,A117_DOOR_MANEUVERING,1BR,PASS,1.0,inches,61.0,60.0,False,front_pull depth=61.0 vs 60.0 (dwelling_type_A)
+case_40149f11bec35eb7861c326a09fc0c07,P_DOOR_02,A117_DOOR_MANEUVERING,1BR,FAIL,-1.0,inches,59.0,60.0,False,front_pull depth=59.0 vs 60.0 (dwelling_type_A)
+case_8dcfef159db7515883f4aad2af3f9f8b,P_DOOR_03,A117_DOOR_MANEUVERING,2BR,PASS,2.0,inches,62.0,60.0,False,front_pull depth=62.0 vs 60.0 (public_common)
+case_9608db4a93785ba695ec12c5a489dfdd,P_DOOR_03,A117_DOOR_MANEUVERING,2BR,FAIL,-2.0,inches,58.0,60.0,False,front_pull depth=58.0 vs 60.0 (public_common)
+case_5d65bae0d7925ed1b4061a5064b7eabb,P_DOOR_04,A117_DOOR_MANEUVERING,3BR,PASS,0.5,inches,60.5,60.0,False,front_pull depth=60.5 vs 60.0 (public_common)
+case_411f06b741665b6bade48ed8c476fba5,P_DOOR_04,A117_DOOR_MANEUVERING,3BR,FAIL,-0.5,inches,59.5,60.0,False,front_pull depth=59.5 vs 60.0 (public_common)
+case_2deced59c61e59a28693a68da418c20e,P_DOOR_05,A117_DOOR_MANEUVERING,Studio,PASS,0.5,inches,18.5,18.0,False,front_pull latch=18.5 vs 18.0 (dwelling_type_A)
+case_60267ef7a2125433a809da6574f408dc,P_DOOR_05,A117_DOOR_MANEUVERING,Studio,FAIL,-0.5,inches,17.5,18.0,False,front_pull latch=17.5 vs 18.0 (dwelling_type_A)
+case_2ba04cf8423e5af6afd1c057da24318b,P_DOOR_06,A117_DOOR_MANEUVERING,1BR,PASS,1.0,inches,19.0,18.0,False,front_pull latch=19.0 vs 18.0 (dwelling_type_A)
+case_9e1d3a6060be558d90f31f88d635c2c9,P_DOOR_06,A117_DOOR_MANEUVERING,1BR,FAIL,-1.0,inches,17.0,18.0,False,front_pull latch=17.0 vs 18.0 (dwelling_type_A)
+case_ece183c62bff50c5a6f6404cc71d1575,P_DOOR_07,A117_DOOR_MANEUVERING,2BR,PASS,2.0,inches,20.0,18.0,False,front_pull latch=20.0 vs 18.0 (public_common)
+case_59231663f5be5b9f91b62789c40a17eb,P_DOOR_07,A117_DOOR_MANEUVERING,2BR,FAIL,-2.0,inches,16.0,18.0,False,front_pull latch=16.0 vs 18.0 (public_common)
+case_adf2736ac3495f6bbf7d94ff7748ee81,P_DOOR_08,A117_DOOR_MANEUVERING,3BR,PASS,1.0,inches,19.0,18.0,False,front_pull latch=19.0 vs 18.0 (public_common)
+case_baf2de8e80e259049d1aa02bbdd1a4d4,P_DOOR_08,A117_DOOR_MANEUVERING,3BR,FAIL,-1.0,inches,17.0,18.0,False,front_pull latch=17.0 vs 18.0 (public_common)
+case_b4513c8cd66a5f8c85d88380391bd9ba,P_DOOR_09,A117_DOOR_MANEUVERING,Studio,PASS,0.5,inches,52.5,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=52.5 vs 52.0in
+case_44a4592de25155ddb34e1732156cde37,P_DOOR_09,A117_DOOR_MANEUVERING,Studio,FAIL,-0.5,inches,51.5,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=51.5 vs 52.0in
+case_771ad423bd0b57a7940800ed361d45e8,P_DOOR_10,A117_DOOR_MANEUVERING,1BR,PASS,1.0,inches,53.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=53.0 vs 52.0in
+case_801bba0e437057559da58e1170f9a977,P_DOOR_10,A117_DOOR_MANEUVERING,1BR,FAIL,-1.0,inches,51.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=51.0 vs 52.0in
+case_07d33a3e25ca57daa454066531cac62a,P_DOOR_11,A117_DOOR_MANEUVERING,2BR,PASS,2.0,inches,54.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=54.0 vs 52.0in
+case_b99e1bfd917555f9a4b049a323377134,P_DOOR_11,A117_DOOR_MANEUVERING,2BR,FAIL,-2.0,inches,50.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=50.0 vs 52.0in
+case_0b9f7720c46a5ff594601e4ddbb64c2a,P_DOOR_12,A117_DOOR_MANEUVERING,3BR,PASS,0.5,inches,52.5,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=52.5 vs 52.0in
+case_a7db0b9e6948518b8bd6c9bb78a6b85d,P_DOOR_12,A117_DOOR_MANEUVERING,3BR,FAIL,-0.5,inches,51.5,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=51.5 vs 52.0in
+case_5e00e8388df55ab29c1f7e54664f44e3,P_DOOR_13,A117_DOOR_MANEUVERING,Studio,PASS,1.0,inches,53.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=53.0 vs 52.0in
+case_a600150c8c4b5eac8d267fbd5f21c9cc,P_DOOR_13,A117_DOOR_MANEUVERING,Studio,FAIL,-1.0,inches,51.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=51.0 vs 52.0in
+case_d4598e9e6d0f5c798aecc00bd5dfbcd6,P_DOOR_14,A117_DOOR_MANEUVERING,1BR,PASS,2.0,inches,54.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=54.0 vs 52.0in
+case_222e26ee13345326b6b55d299871f078,P_DOOR_14,A117_DOOR_MANEUVERING,1BR,FAIL,-2.0,inches,50.0,52.0,False,ICC A117.1-2017 Table 404.2.3.2 Type A new-const front_push depth=50.0 vs 52.0in
+case_98a0db518df751f2b5c6a5f3f74a0d3d,P_DOOR_15,A117_DOOR_MANEUVERING,2BR,PASS,0.5,inches,48.5,48.0,False,2010 ADA §404.2.4.1 front_push depth vs 48.0in
+case_4ec3c194890559409c9af84790e9419b,P_DOOR_15,A117_DOOR_MANEUVERING,2BR,FAIL,-0.5,inches,47.5,48.0,False,2010 ADA §404.2.4.1 front_push depth vs 48.0in
+case_9f1a9f88ed605c679b6ff68f81230a29,P_DOOR_16,A117_DOOR_MANEUVERING,3BR,PASS,1.0,inches,49.0,48.0,False,2010 ADA §404.2.4.1 front_push depth vs 48.0in
+case_1e88827905c4573a9d41801c2456e3c1,P_DOOR_16,A117_DOOR_MANEUVERING,3BR,FAIL,-1.0,inches,47.0,48.0,False,2010 ADA §404.2.4.1 front_push depth vs 48.0in
+case_353a6779dd7b581580db9356114501c9,P_DOOR_17,A117_DOOR_MANEUVERING,Studio,PASS,0.5,inches,12.5,12.0,False,2010 ADA §404.2.4.1 front_push latch vs 12.0in
+case_c7f5f602006b5625a64dd109e7d3cd10,P_DOOR_17,A117_DOOR_MANEUVERING,Studio,FAIL,-0.5,inches,11.5,12.0,False,2010 ADA §404.2.4.1 front_push latch vs 12.0in
+case_306512a9f5525791bfb9712a0d65d758,P_DOOR_18,A117_DOOR_MANEUVERING,1BR,PASS,1.0,inches,13.0,12.0,False,2010 ADA §404.2.4.1 front_push latch vs 12.0in
+case_16b62daaaef3548cbe741851a73c639e,P_DOOR_18,A117_DOOR_MANEUVERING,1BR,FAIL,-1.0,inches,11.0,12.0,False,2010 ADA §404.2.4.1 front_push latch vs 12.0in
+case_2d688501b96b53cc961d31a323ace0bc,P_DOOR_19,A117_DOOR_MANEUVERING,2BR,PASS,0.5,inches,32.5,32.0,False,dwelling_type_A clear opening 32.5in vs 32.0in
+case_6609b9c6c5f75ef5952132110ad491ef,P_DOOR_19,A117_DOOR_MANEUVERING,2BR,FAIL,-0.5,inches,31.5,32.0,False,dwelling_type_A clear opening 31.5in vs 32.0in
+case_35ea1c7a8ffa567da696964e795ce326,P_DOOR_20,A117_DOOR_MANEUVERING,3BR,PASS,0.25,inches,32.0,31.75,False,dwelling_type_B clear opening 32.0in vs 31.75in
+case_e4492c722e5c5201b43c9bd058ebf69c,P_DOOR_20,A117_DOOR_MANEUVERING,3BR,FAIL,-0.5,inches,31.25,31.75,False,dwelling_type_B clear opening 31.25in vs 31.75in
+case_911b660899a057199cee97bb6cc410de,IND_01,IBC_1020.3,Studio,INDETERMINATE,,uncertainty,,,True,missing occupant_load
+case_05e32311204052349fb19927e3f1dacd,IND_02,IBC_1020.3,1BR,INDETERMINATE,,uncertainty,,,True,missing is_in_unit
+case_a1c8adabb08751d6bdabcfc0d8ecbf7e,IND_03,IBC_1020.3,2BR,INDETERMINATE,,uncertainty,,,True,missing sprinkler_evacs on OL=240
+case_3044aa5a1e4855869bdc8fad39fe8b53,IND_04,IBC_1020.3,3BR,INDETERMINATE,,uncertainty,,,True,missing door is_in_unit
+case_3d53e248940d564687cbe3e454ab50ac,IND_05,IBC_1006.2.1,Studio,INDETERMINATE,,uncertainty,,,True,missing sprinklered flag
+case_cfa8fbfa6bf55ab7945dd7821cb09b5e,IND_06,IBC_1006.2.1,1BR,INDETERMINATE,,uncertainty,,,True,missing space occupant_load
+case_32c0dbf1cac352258c82ee577beebd93,IND_07,IBC_1006.2.1,2BR,INDETERMINATE,,uncertainty,,,True,missing sprinklered on dead-end
+case_835d50c057ae5305ac9e235a14b4504c,IND_08,A117_DOOR_MANEUVERING,3BR,INDETERMINATE,,uncertainty,,,False,missing zone_scope (50in ambiguous between 48in ADA and 52in A117.1)
+case_becb63d8742c5add818d6c8ea7241ae7,IND_09,A117_DOOR_MANEUVERING,Studio,INDETERMINATE,,uncertainty,,,False,missing has_closer on push door
+case_22ae72d6ee125ac0ace95090266990e5,IND_10,A117_DOOR_MANEUVERING,1BR,INDETERMINATE,,uncertainty,,,False,missing approach side
+case_90e94df88450537ba1b2416a6905abd2,IND_11,IBC_1020.3,2BR,INDETERMINATE,,uncertainty,,,True,44.2 +/- 0.5 straddles 44.0
+case_d602253b5b0a5ebc9e660fdde372c1d1,IND_12,IBC_1020.3,3BR,INDETERMINATE,,uncertainty,,,True,35.8 +/- 0.5 straddles 36.0
+case_7a1284ed706156ee8ad9382bbe8f52da,IND_13,IBC_1020.3,Studio,INDETERMINATE,,uncertainty,,,True,22.2 +/- 0.5 straddles 22.0
+case_8eb9179466485d638d2b14f9419345cb,IND_14,IBC_1020.3,1BR,INDETERMINATE,,uncertainty,,,True,6.8 +/- 0.5 straddles 7.0
+case_3cb85db2b42e5cdab5a9cc1825570f5c,IND_15,IBC_1006.2.1,2BR,INDETERMINATE,,uncertainty,,,True,124.4 +/- 1.0 ft straddles 125.0 ft
+case_f5f548fc9e9052f6af6b36c534b5f86a,IND_16,IBC_1006.2.1,3BR,INDETERMINATE,,uncertainty,,,True,125.4 +/- 1.0 ft straddles 125.0 ft
+case_d38249cb06555239b3edb3e91d049259,IND_17,IBC_1006.2.1,Studio,INDETERMINATE,,uncertainty,,,True,49.7 +/- 0.5 ft straddles 50.0 ft
+case_45f2842660fd58b7a4899e3365459a60,IND_18,A117_DOOR_MANEUVERING,1BR,INDETERMINATE,,uncertainty,,,False,52.2 +/- 0.5 straddles 52.0
+case_f9454fe8172a516ab7fe20d0d9d99c8b,IND_19,A117_DOOR_MANEUVERING,2BR,INDETERMINATE,,uncertainty,,,False,17.8 +/- 0.5 straddles 18.0
+case_5015fb75f58b5f42875978f40f2f5b51,IND_20,A117_DOOR_MANEUVERING,3BR,INDETERMINATE,,uncertainty,,,False,47.8 +/- 0.5 straddles 48.0

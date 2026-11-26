@@ -1,0 +1,12 @@
+[
+  {
+    "comparator": "Two-Valued Direct 2D Geometry Baseline",
+    "p_raw": 2.9802322387695312e-08,
+    "p_holm": 2.9802322387695312e-08
+  },
+  {
+    "comparator": "Disclosed Scalar AABB/Hop Heuristic",
+    "p_raw": 6.617444900424222e-24,
+    "p_holm": 1.3234889800848443e-23
+  }
+]

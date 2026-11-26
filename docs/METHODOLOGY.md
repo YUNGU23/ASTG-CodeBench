@@ -1,43 +1,6 @@
-# Methodology
+# Methodology (`v1.0.0-rc1`)
 
-## Test Case Generation
-
-ASTG-CodeBench test cases are procedurally generated using parametric perturbation
-of US multifamily apartment typologies. The generation process is:
-
-1. **Base typology selection**: Standard US multifamily configurations (studio, 1BR, 2BR, 3BR)
-   informed by HUD/FHA dimensional guidelines and common double-loaded corridor layouts.
-
-2. **Parameterization**: Key dimensions (corridor width, door clearance, bathroom dimensions,
-   window area) are parameterized around code-prescribed thresholds.
-
-3. **Controlled mutation**: Each case applies exactly one labeled mutation to a base
-   compliant layout (e.g., reducing corridor width from 45" to 43"), creating matched
-   pass/fail pairs around the regulatory threshold.
-
-4. **Oracle labeling**: The deterministic rule engine evaluates each case and assigns
-   ground-truth PASS/FAIL labels with specific violation annotations.
-
-5. **Invariant checking**: Cases with unintended secondary violations from the mutation
-   are discarded to maintain single-variable control.
-
-## Rule Formalization
-
-Each code predicate is formalized as a pure Python function that:
-- Takes a `LayoutTestCase` as input
-- Returns a list of `Violation` objects (empty = compliant)
-- Uses only geometric measurements from the case data
-- Never calls external services or probabilistic models
-
-Rule implementations use functional paraphrases of code requirements.
-Only section identifiers are stored; full code text is copyrighted.
-
-## Dimensional Sources
-
-Base typology dimensions are derived from:
-- US HUD Fair Housing Design Manual (public document)
-- IBC 2024 means-of-egress dimensional requirements (section IDs only)
-- ADA 2010 Standards for Accessible Design (public document)
-- Common US multifamily market standards (publicly documented)
-
-No proprietary building plans or employer data are used.
+1. **Parametric 2D Generation (`N = 140`)**: Balanced across `Studio`, `1BR`, `2BR`, and `3BR` templates (35 cases each), comprising **60 matched near-threshold PASS/FAIL pairs** (20 pairs per rule family) plus **20 `INDETERMINATE` fail-closed calibration cases** (10 missing scope metadata + 10 interval-uncertainty straddling).
+2. **Independent Closed-Form Ground Truth**: Expected `PASS | FAIL | INDETERMINATE` verdicts are computed directly from closed-form generator geometry formulas (`data/v1.0/ground_truth.json` and `ground_truth_audit.csv`), never from the verifier under test.
+3. **Zero Label/Scalar Leakage & Equivalent Dual Modalities**: Public case JSONs use opaque deterministic UUIDs (`case_<32hex>`) and exclude precomputed clearances and labels. Both auto-rendered CAD-style PNGs (`matplotlib`, verified $\ge 2.0\text{ px/in}$ at `1024 px` via zoom insets) and de-scalared 2D polygon JSON inputs carry identical non-visual scope metadata.
+4. **Zero-Simulation Benchmarking**: Offline evaluation runs three deterministic systems (ASTG Typed IR + $K_3$, Two-Valued Direct 2D Geometry Baseline, Disclosed Scalar AABB/Hop Heuristic) plus $\epsilon \in \{0, 0.25'', 0.5'', 1.0''\}$ selective-risk sweeps. Live multimodal API benchmarking (`astg-bench live-eval`) uses frozen zero-shot prompts, `temperature=0`, immutable JSONL logging, and zero synthetic fallback.
