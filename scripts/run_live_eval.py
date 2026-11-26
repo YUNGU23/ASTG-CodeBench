@@ -165,7 +165,7 @@ def run_provider_modality(
                     body = e.read().decode("utf-8", errors="ignore")[:240]
                     if e.code in (429, 500, 502, 503, 504):
                         wait = min(30.0, 2.0 * (attempt + 1))
-                        print(f"  [retry {attempt+1}] {label}/{modality} HTTP {e.code} on {c.case_id}; rotating key & sleeping {wait:.1f}s...")
+                        print(f"  [retry {attempt+1}] {label}/{modality} HTTP {e.code} on {c.case_id}; rotating key & sleeping {wait:.1f}s...", flush=True)
                         time.sleep(wait)
                         continue
                     raise RuntimeError(f"[{label}] HTTP {e.code}: {body}") from e
@@ -192,7 +192,7 @@ def run_provider_modality(
             lf.write(json.dumps(rec, ensure_ascii=False) + "\n")
             lf.flush()
             existing[c.case_id] = rec
-            print(f"  [{i:3d}/{len(cases)}] {label} ({modality.upper()}) {c.case_id[:13]} -> {verdict.value} ({dt_ms:.0f} ms)")
+            print(f"  [{i:3d}/{len(cases)}] {label} ({modality.upper()}) {c.case_id[:13]} -> {verdict.value} ({dt_ms:.0f} ms)", flush=True)
             if delay_sec > 0:
                 time.sleep(delay_sec)
 
