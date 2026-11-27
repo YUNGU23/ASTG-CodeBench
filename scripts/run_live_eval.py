@@ -78,10 +78,12 @@ def _call_chat_completion(
     user_content: object,
     timeout_sec: int = 90,
     use_json_mode: bool = True,
+    extra_body: dict | None = None,
 ) -> tuple[dict, float]:
     payload: dict = {
         "model": model,
         "temperature": 0.0,
+        "max_tokens": 512,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_content},
@@ -89,6 +91,8 @@ def _call_chat_completion(
     }
     if use_json_mode:
         payload["response_format"] = {"type": "json_object"}
+    if extra_body:
+        payload.update(extra_body)
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
@@ -110,7 +114,10 @@ def _call_chat_completion(
         if e.code == 400 and use_json_mode:
             body = e.read().decode("utf-8", errors="ignore")
             if "response_format" in body.lower() or "json" in body.lower():
-                return _call_chat_completion(base_url, api_key, model, user_content, timeout_sec, use_json_mode=False)
+                return _call_chat_completion(
+                    base_url, api_key, model, user_content, timeout_sec,
+                    use_json_mode=False, extra_body=extra_body,
+                )
             raise error.HTTPError(e.url, e.code, body, e.headers, None) from None
         raise
 
@@ -125,6 +132,7 @@ def run_provider_modality(
     truths: list[GroundTruthRecord],
     log_path: Path,
     delay_sec: float,
+    extra_body: dict | None = None,
 ) -> EvaluationSummary:
     if not api_keys:
         raise RuntimeError(f"[{label}] No API key found in .env — refusing synthetic fallback.")
@@ -154,31 +162,34 @@ def run_provider_modality(
             last_err: Exception | None = None
             raw_resp = None
             dt_ms = 0.0
-            for attempt in range(len(api_keys) * 3):
+            for attempt in range(max(4, len(api_keys) * 3)):
                 active_key = api_keys[key_idx % len(api_keys)]
                 key_idx += 1
                 try:
-                    raw_resp, dt_ms = _call_chat_completion(base_url, active_key, model, user_content)
+                    raw_resp, dt_ms = _call_chat_completion(
+                        base_url, active_key, model, user_content, extra_body=extra_body
+                    )
                     break
                 except error.HTTPError as e:
                     last_err = e
                     body = e.read().decode("utf-8", errors="ignore")[:240]
                     if e.code in (429, 500, 502, 503, 504):
-                        wait = min(30.0, 2.0 * (attempt + 1))
-                        print(f"  [retry {attempt+1}] {label}/{modality} HTTP {e.code} on {c.case_id}; rotating key & sleeping {wait:.1f}s...", flush=True)
+                        wait = min(45.0, 4.0 * (attempt + 1))
+                        print(f"  [retry {attempt+1}] {label}/{modality} HTTP {e.code} on {c.case_id}; sleeping {wait:.1f}s...", flush=True)
                         time.sleep(wait)
                         continue
                     raise RuntimeError(f"[{label}] HTTP {e.code}: {body}") from e
                 except Exception as e:
                     last_err = e
-                    wait = min(15.0, 2.0 * (attempt + 1))
-                    print(f"  [retry {attempt+1}] {label}/{modality} error on {c.case_id}: {e}; sleeping {wait:.1f}s...")
+                    wait = min(20.0, 3.0 * (attempt + 1))
+                    print(f"  [retry {attempt+1}] {label}/{modality} error on {c.case_id}: {e}; sleeping {wait:.1f}s...", flush=True)
                     time.sleep(wait)
 
             if raw_resp is None:
                 raise RuntimeError(f"[{label}] Failed on {c.case_id} after retries: {last_err}")
 
-            content = raw_resp["choices"][0]["message"]["content"]
+            msg = raw_resp["choices"][0]["message"]
+            content = msg.get("content") or msg.get("reasoning_content") or ""
             verdict, parsed = _parse_verdict(content)
             rec = {
                 "case_id": c.case_id,
@@ -213,19 +224,19 @@ def run_provider_modality(
 def main() -> int:
     load_dotenv(BASE_DIR / ".env")
     parser = argparse.ArgumentParser(description="Run resumable ASTG-CodeBench live API evaluation from .env.")
-    parser.add_argument("--provider", choices=["gemini", "other", "all"], default="all")
+    parser.add_argument("--provider", choices=["gemini", "nvidia", "other", "all"], default="all")
     parser.add_argument("--modality", choices=["json", "png", "both"], default="both")
     parser.add_argument("--limit", type=int, default=0, help="Pilot limit (e.g., 12); 0 = full N=140.")
+    parser.add_argument("--delay", type=float, default=None, help="Override REQUEST_DELAY_SEC.")
     args = parser.parse_args()
 
     cases, truths = load_suite(DATA_ROOT)
     if args.limit > 0:
-        # Stratified pilot selection across all 3 rule families + INDETERMINATE
         chosen_idx = [0, 1, 20, 21, 40, 41, 60, 61, 80, 81, 120, 130][: args.limit]
         cases = [cases[i] for i in chosen_idx]
         truths = [truths[i] for i in chosen_idx]
 
-    delay = float(os.getenv("REQUEST_DELAY_SEC", "1.5"))
+    delay = args.delay if args.delay is not None else float(os.getenv("REQUEST_DELAY_SEC", "3.5"))
     tag = f"pilot{len(cases)}" if args.limit > 0 else "full140"
     modalities = ["json", "png"] if args.modality == "both" else [args.modality]
 
@@ -234,9 +245,9 @@ def main() -> int:
     if args.provider in ("gemini", "all"):
         g_keys = [k.strip() for k in (os.getenv("GEMINI_API_KEY_1", ""), os.getenv("GEMINI_API_KEY_2", "")) if k.strip()]
         g_url = os.getenv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
-        g_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        g_model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
         if g_keys:
-            print(f"\n=== Running Gemini ({g_model}) with {len(g_keys)} key(s) [{tag}] ===")
+            print(f"\n=== Running Gemini ({g_model}) [{tag}, delay={delay}s] ===", flush=True)
             for mod in modalities:
                 summaries.append(run_provider_modality(
                     "gemini", g_url, g_keys, g_model, mod, cases, truths,
@@ -245,33 +256,47 @@ def main() -> int:
         elif args.provider == "gemini":
             raise RuntimeError("GEMINI_API_KEY_1 / GEMINI_API_KEY_2 not set in .env")
 
-    if args.provider in ("other", "all"):
-        o_key = os.getenv("OTHER_API_KEY", "").strip()
-        o_url = os.getenv("OTHER_BASE_URL", "https://api.openai.com/v1")
-        o_model = os.getenv("OTHER_MODEL", "gpt-4o-2024-08-06")
-        if o_key:
-            print(f"\n=== Running Second Provider ({o_model}) [{tag}] ===")
+    if args.provider in ("nvidia", "all"):
+        n_key = os.getenv("OTHER_API_KEY_2", "").strip() or os.getenv("NVIDIA_API_KEY", "").strip()
+        n_url = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
+        n_model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+        extra = {"chat_template_kwargs": {"enable_thinking": False}} if "nemotron" in n_model.lower() else None
+        if n_key:
+            print(f"\n=== Running NVIDIA NIM ({n_model}) [{tag}, delay={delay}s] ===", flush=True)
             for mod in modalities:
                 summaries.append(run_provider_modality(
-                    "other", o_url, [o_key], o_model, mod, cases, truths,
-                    RUNS_DIR / f"{tag}_other_{mod}.jsonl", delay,
+                    "nvidia", n_url, [n_key], n_model, mod, cases, truths,
+                    RUNS_DIR / f"{tag}_nvidia_{mod}.jsonl", delay, extra_body=extra,
                 ))
-        elif args.provider == "other":
+        elif args.provider == "nvidia":
+            raise RuntimeError("OTHER_API_KEY_2 / NVIDIA_API_KEY not set in .env")
+
+    if args.provider == "other":
+        o_key = os.getenv("OTHER_API_KEY", "").strip()
+        o_url = os.getenv("OTHER_BASE_URL", "https://openrouter.ai/api/v1")
+        o_model = os.getenv("OTHER_MODEL", "openai/gpt-4.1")
+        if not o_key:
             raise RuntimeError("OTHER_API_KEY not set in .env")
+        print(f"\n=== Running Other Provider ({o_model}) [{tag}, delay={delay}s] ===", flush=True)
+        for mod in modalities:
+            summaries.append(run_provider_modality(
+                "other", o_url, [o_key], o_model, mod, cases, truths,
+                RUNS_DIR / f"{tag}_other_{mod}.jsonl", delay,
+            ))
 
     md = format_markdown_table(summaries)
-    print("\n" + md + "\n")
+    print("\n" + md + "\n", flush=True)
     astg = summaries[0]
     raw_p = [exact_mcnemar_pvalue(astg.predictions, s.predictions) for s in summaries[1:]]
     adj_p = holm_bonferroni(raw_p)
-    print("Paired Exact McNemar vs ASTG (Holm-Bonferroni):")
+    print("Paired Exact McNemar vs ASTG (Holm-Bonferroni):", flush=True)
     for i, s in enumerate(summaries[1:]):
-        print(f"  {s.method}: p_raw={raw_p[i]:.3e}, p_holm={adj_p[i]:.3e}")
+        print(f"  {s.method}: p_raw={raw_p[i]:.3e}, p_holm={adj_p[i]:.3e}", flush=True)
 
-    summary_out = RUNS_DIR / f"{tag}_summary.md"
+    summary_out = RUNS_DIR / f"{tag}_{args.provider}_summary.md"
     summary_out.parent.mkdir(parents=True, exist_ok=True)
     summary_out.write_text(md + "\n", encoding="utf-8")
-    print(f"\n[OK] Saved combined summary table to {summary_out}")
+    print(f"\n[OK] Saved combined summary table to {summary_out}", flush=True)
     return 0
 
 
