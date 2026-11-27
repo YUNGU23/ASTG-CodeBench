@@ -25,6 +25,23 @@
 - **Equivalent dual-modality evidence**: Both auto-rendered CAD-style PNGs (`matplotlib`, verified $\ge 2.0\text{ px/in}$ at `1024 px` via calibrated zoom inset) and de-scalared 2D polygon JSON inputs receive identical non-visual scope metadata.
 - **Model-code precheck boundary**: This benchmark is a research tool for assistive model-code prechecks; it does not perform automated design modification or substitute for locally adopted codes, AHJ review, or U.S.-licensed design professionals.
 
+## Verified Full Benchmark Results (`N = 140`, Zero Simulation)
+
+All metrics below are computed directly from immutable JSONL logs (`temperature=0`, family-scoped zero-shot prompts, identical non-visual metadata across PNG and JSON, zero synthetic fallback; generated via `scripts/aggregate_full_results.py`):
+
+| Method / Model (Modality) | Paired Acc (`N=120`) | Pair-Cluster Acc (`60` pairs) | F1 | Life-Safety FN (`95% CI`) | `INDET` Acc (`20`: Missing / Interval) | Avg Latency | Pair McNemar $p_{\mathrm{Holm}}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **ASTG Typed IR + $K_3$ Verifier (Ours)** | **1.000** | **60/60 (1.000)** | **1.000** | **0/40 (0.000–0.088)** | **1.000** (`1.00` / `1.00`) | **9.7 ms** | — |
+| Two-Valued Direct 2D Geometry (No $K_3$/Scope) | 0.950 | 54/60 (0.900) | 0.947 | 0/40 (0.000–0.088) | 0.000 (`0.00` / `0.00`) | 10.4 ms | `3.13e-02` (case `2.98e-08`) |
+| Disclosed Scalar AABB/Hop Heuristic | 0.517 | 2/60 (0.033) | 0.065 | 40/40 (0.912–1.000) | 0.000 (`0.00` / `0.00`) | 0.02 ms | `4.16e-17` |
+| `gemini-3.1-flash-lite` [JSON] | 0.592 | 11/60 (0.183) | 0.593 | 17/40 (0.270–0.591) | 0.450 (`0.90` / `0.00`) | 3.77 s | `7.11e-15` |
+| `gemini-3.1-flash-lite` [PNG] | 0.500 | 6/60 (0.100) | 0.538 | 22/40 (0.385–0.707) | 0.500 (`1.00` / `0.00`) | 3.89 s | `5.55e-16` |
+| `nemotron-3.5-super-vl-120b` [JSON] | 0.567 | 9/60 (0.150) | 0.537 | 14/40 (0.206–0.517) | 0.500 (`0.90` / `0.10`) | 3.09 s | `2.67e-15` |
+| `nemotron-3.5-super-vl-120b` [PNG] | 0.375 | 7/60 (0.117) | 0.617 | 13/40 (0.186–0.491) | 0.650 (`1.00` / `0.30`) | 3.50 s | `8.88e-16` |
+
+- **Selective-Risk $\epsilon$-Sweep (ASTG $K_3$)**: Across $\epsilon \in \{0.0'', 0.25'', 0.5'', 1.0''\}$, abstention rises smoothly (`0.000 → 0.000 → 0.192 → 0.483`) while selective life-safety FN remains strictly **`0`**.
+- **Full Breakdown & LaTeX Assets**: See [`paper_assets/full140_verified_results.md`](paper_assets/full140_verified_results.md), [`table1_full_benchmark.tex`](paper_assets/table1_full_benchmark.tex), [`table3_rule_breakdown.tex`](paper_assets/table3_rule_breakdown.tex), and [`fig2_paired_threshold_cases.png`](paper_assets/fig2_paired_threshold_cases.png).
+
 ## Quick Start
 
 ```bash
@@ -39,9 +56,9 @@ astg-bench evaluate --data-root data/v1.0
 # Run unit & cross-audit test suite
 pytest -v
 
-# Run pinned live multimodal API evaluation (requires OPENAI_API_KEY / compatible endpoint)
-astg-bench live-eval --model <pinned-model-id> --modality json --limit 10 --log-jsonl runs/pilot_json.jsonl
-astg-bench live-eval --model <pinned-model-id> --modality png  --limit 10 --log-jsonl runs/pilot_png.jsonl
+# Reproduce live multimodal API benchmark from local .env (resumable, zero synthetic fallback)
+python scripts/run_live_eval.py --provider all --modality both
+python scripts/aggregate_full_results.py
 ```
 
 ## License & Disclaimer
