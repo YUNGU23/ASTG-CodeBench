@@ -1,6 +1,6 @@
 # ASTG-CodeBench (`v1.0.0-rc1`)
 
-**Near-Threshold 2D Benchmarks and Fail-Closed Spatial-Topological Verification for Auditable Building-Code Prechecks**
+**A 2D Spatial-Topological Benchmark for Building-Code Prechecks**
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)

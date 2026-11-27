@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, please cite it"
-title: "ASTG-CodeBench: Near-Threshold 2D Benchmarks and Fail-Closed Spatial-Topological Verification for Auditable Building-Code Prechecks"
+title: "ASTG-CodeBench: A 2D Spatial-Topological Benchmark for Building-Code Prechecks"
 type: dataset
 authors:
   - family-names: "Gu"

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "astg-codebench"
 version = "1.0.0-rc1"
-description = "Near-threshold 2D benchmarks and fail-closed spatial-topological verification for auditable building-code prechecks"
+description = "A 2D spatial-topological benchmark for building-code prechecks"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
