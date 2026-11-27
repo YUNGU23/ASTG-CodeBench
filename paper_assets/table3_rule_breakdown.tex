@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\caption{Per-rule-family accuracy, false negatives (FN/20), abstention counts on paired cases, and \texttt{INDETERMINATE} decomposition (10 missing-metadata cases vs.\ 10 uncertainty-interval straddling cases).}
+\label{tab:rule_breakdown}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method / Model} & \textbf{\texttt{IBC\_1020.3} Acc (FN)} & \textbf{\texttt{IBC\_1006.2.1} Acc (FN)} & \textbf{\texttt{A117\_DOOR} Acc (FN)} & \textbf{INDET: Missing (10)} & \textbf{INDET: Interval (10)} \\
+\midrule
+ASTG Typed IR + $K_3$ Verifier (Ours) & 1.000 (0/20) & 1.000 (0/20) & 1.000 (0/20) & 1.00 & 1.00 \\
+Two-Valued Direct 2D Geometry Baseline & 1.000 (0/20) & 1.000 (0/20) & 0.850 (6/20) & 0.00 & 0.00 \\
+Disclosed Scalar AABB/Hop Heuristic & 0.500 (20/20) & 0.500 (20/20) & 0.550 (18/20) & 0.00 & 0.00 \\
+gemini-3.1-flash-lite [JSON] & 0.550 (5/20) & 0.600 (12/20) & 0.625 (7/20) & 0.90 & 0.00 \\
+gemini-3.1-flash-lite [PNG] & 0.425 (10/20) & 0.600 (12/20) & 0.475 (3/20) & 1.00 & 0.00 \\
+nemotron-3.5-super-vl-120b [JSON] & 0.575 (1/20) & 0.600 (13/20) & 0.525 (16/20) & 0.90 & 0.10 \\
+nemotron-3.5-super-vl-120b [PNG] & 0.550 (2/20) & 0.500 (11/20) & 0.075 (0/20) & 1.00 & 0.30 \\
+\bottomrule
+\end{tabular}
+\end{table*}
